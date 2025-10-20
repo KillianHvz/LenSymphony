@@ -107,7 +107,7 @@ class MusicalNote implements Note {
     + toString() : String
 }
 
-MusicalNote ..|>
+MusicalNote ..|> Note
 MusicalNote --> NotePitch : utilise
 MusicalNote --> NoteValue : utilise
 
