@@ -24,21 +24,21 @@ public class PureNoteSynthesizer implements NoteSynthesizer {
             return new double[silenceLength];
         }
 
-        // Fréquence de la note (en Hz)
+        // Frequency of the note (in Hz)
         double frequency = note.getFrequency();
 
-        // Durée en secondes (convertie depuis les millisecondes)
+        // Duration in seconds (converted from milliseconds)
         double durationSeconds = note.getDuration(tempo) / 1000.0;
 
-        // Nombre d’échantillons à générer
+        // Number of samples to generate
         int numberOfSamples = (int) (SAMPLE_RATE * durationSeconds);
 
-        // Tableau de sortie
+        // Output table
         double[] samples = new double[numberOfSamples];
 
-        // Génération de l’onde sinusoïdale
+        // Generation of the sine wave
         for (int i = 0; i < numberOfSamples; i++) {
-            double t = i / (double) SAMPLE_RATE; // temps en secondes
+            double t = i / (double) SAMPLE_RATE; // time in seconds
             samples[i] = volume * Math.sin(2 * Math.PI * frequency * t);
         }
 
