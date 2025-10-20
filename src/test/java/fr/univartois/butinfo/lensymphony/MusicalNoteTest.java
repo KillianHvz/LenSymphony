@@ -1,5 +1,9 @@
-package fr.univartois.butinfo.lensymphony.notes;
+package fr.univartois.butinfo.lensymphony;
 
+import fr.univartois.butinfo.lensymphony.notes.MusicalNote;
+import fr.univartois.butinfo.lensymphony.notes.NotePitch;
+import fr.univartois.butinfo.lensymphony.notes.NoteValue;
+import fr.univartois.butinfo.lensymphony.notes.PitchClass;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -7,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Unit tests for the {@link MusicalNote} class.
  *
- * @author Killian
+ * @author Killian Havez
  * @version 0.1.0
  */
 class MusicalNoteTest {
@@ -45,7 +49,6 @@ class MusicalNoteTest {
         int tempo = 120; // BPM
         int duration = note.getDuration(tempo);
 
-        // For reference: QUARTER = 0.25 of a whole note → 500 ms at 120 BPM
         assertTrue(duration > 0, "Duration should be positive");
         assertEquals(value.duration(tempo), duration, "Duration should match NoteValue.duration()");
     }
