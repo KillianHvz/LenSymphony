@@ -8,4 +8,4 @@ plugins {
 }
 
 // Define the name of the project.
-rootProject.name = 'lensymphony'
+rootProject.name = 'lensymphony-sae'
