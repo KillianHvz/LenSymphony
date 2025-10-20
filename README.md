@@ -222,7 +222,7 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a staff                              |                             |           |
 | Traversal of notes/silences in a staff                 |                             |           |
 | Representation of a musical piece                      |                             |           |
-| -Creation of musical elements (notes, silences)         |              Enzo               |     Killian      |
+| -Creation of musical elements (notes, silences)         |                             |     Killian, Enzo     |
 | -Generation of the "pure" sound for a note              |                             |     Léo      |
 | Addition of harmonics to the sound of a note           |                             |           |
 | Application of an ADSR envelope to the sound of a note |                             |           |
