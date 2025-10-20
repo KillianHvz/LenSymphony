@@ -1,4 +1,92 @@
 package fr.univartois.butinfo.lensymphony;
 
-public class SimpleNoteFactoryTest {
+import fr.univartois.butinfo.lensymphony.notes.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Unit tests for the {@link SimpleNoteFactory} class.
+ *
+ * @author Killian
+ * @version 0.1.0
+ */
+@DisplayName("Tests for SimpleNoteFactory")
+class SimpleNoteFactoryTest {
+
+    private SimpleNoteFactory factory;
+
+    @BeforeEach
+    void setUp() {
+        factory = SimpleNoteFactory.getInstance();
+    }
+
+    @Test
+    @DisplayName("getInstance should always return the same instance (Singleton)")
+    void testSingletonInstance() {
+        SimpleNoteFactory instance1 = SimpleNoteFactory.getInstance();
+        SimpleNoteFactory instance2 = SimpleNoteFactory.getInstance();
+
+        assertSame(instance1, instance2, "SimpleNoteFactory should follow the Singleton pattern");
+    }
+
+    @Test
+    @DisplayName("createNote should create a valid MusicalNote")
+    void testCreateMusicalNote() {
+        NotePitch pitch = NotePitch.of(PitchClass.C, 4);
+        NoteValue value = NoteValue.QUARTER;
+
+        Note note = factory.createNote(pitch, value);
+
+        assertNotNull(note, "createNote should not return null");
+        assertInstanceOf(MusicalNote.class, note, "createNote should return a MusicalNote instance");
+        assertEquals(pitch.frequency(), note.getFrequency(), 0.001, "Frequency should match pitch");
+        assertEquals(value.duration(120), note.getDuration(120), "Duration should match value");
+    }
+
+    @Test
+    @DisplayName("createRest should create a valid RestNote")
+    void testCreateRestNote() {
+        NoteValue value = NoteValue.EIGHTH;
+
+        Note note = factory.createRest(value);
+
+        assertNotNull(note, "createRest should not return null");
+        assertInstanceOf(RestNote.class, note, "createRest should return a RestNote instance");
+        assertEquals(0.0, note.getFrequency(), 0.0001, "RestNote should have a frequency of 0");
+        assertEquals(value.duration(120), note.getDuration(120), "RestNote should have correct duration");
+    }
+
+    @Test
+    @DisplayName("createDottedNote should return null (not implemented yet)")
+    void testCreateDottedNoteReturnsNull() {
+        NotePitch pitch = NotePitch.of(PitchClass.A, 4);
+        NoteValue value = NoteValue.HALF;
+        Note note = new MusicalNote(pitch, value);
+
+        assertNull(factory.createDottedNote(note), "createDottedNote should return null for now");
+    }
+
+    @Test
+    @DisplayName("createFermataOn should return null (not implemented yet)")
+    void testCreateFermataOnReturnsNull() {
+        NotePitch pitch = NotePitch.of(PitchClass.D, 5);
+        NoteValue value = NoteValue.WHOLE;
+        Note note = new MusicalNote(pitch, value);
+
+        assertNull(factory.createFermataOn(note), "createFermataOn should return null for now");
+    }
+
+    @Test
+    @DisplayName("createTiedNotes should return null (not implemented yet)")
+    void testCreateTiedNotesReturnsNull() {
+        Note n1 = new MusicalNote(NotePitch.of(PitchClass.F, 4), NoteValue.QUARTER);
+        Note n2 = new MusicalNote(NotePitch.of(PitchClass.F, 4), NoteValue.QUARTER);
+
+        assertNull(factory.createTiedNotes(List.of(n1, n2)), "createTiedNotes should return null for now");
+    }
 }
