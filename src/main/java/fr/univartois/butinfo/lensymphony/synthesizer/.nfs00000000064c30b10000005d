@@ -1,0 +1,85 @@
+package fr.univartois.butinfo.lensymphony.synthesizer;
+
+import static org.junit.jupiter.api.Assertions.*;
+import fr.univartois.butinfo.lensymphony.notes.Note;
+import org.junit.jupiter.api.Test;
+
+
+//Classe minimale de test (factice)
+class DummyNote implements Note {
+
+	 // On stocke juste une fréquence et une durée
+	 private final double frequency;
+	 private final double duration;
+	
+	 // Constructeur
+	 public DummyNote(double frequency, double duration) {
+	     this.frequency = frequency;
+	     this.duration = duration;
+	 }
+
+ // Méthodes imposées par l'interface Note
+	 @Override
+	 public double getFrequency() {
+	     return frequency; // retourne simplement la fréquence donnée
+	 }
+
+ 	 @Override
+	 public double getDuration(int tempo) {
+	     return duration; // retourne simplement la durée donnée (en secondes)
+	 }
+}
+
+
+public class PureNoteSynthesizerTest {
+	private static PureNoteSynthesizer synth;
+	
+	@Test
+    void testSingletonInstance() {
+        PureNoteSynthesizer synth2 = PureNoteSynthesizer.getInstance();
+        assertSame(synth, synth2, "Le Singleton doit renvoyer la même instance");
+    }
+	
+	@Test
+    void testSynthesizeNoteGeneratesCorrectNumberOfSamples() {
+        Note note = new DummyNote(440.0, 1.0); // LA4 pendant 1 seconde
+        double[] samples = synth.synthesize(note, 120, 1.0);
+        assertEquals(PureNoteSynthesizer.SAMPLE_RATE, samples.length,
+            "Le nombre d'échantillons doit correspondre à la durée * SAMPLE_RATE");
+    }
+	@Test
+    void testSamplesWithinAmplitudeRange() {
+        Note note = new DummyNote(440.0, 1.0);
+        double[] samples = synth.synthesize(note, 120, 1.0);
+
+        for (double s : samples) {
+            assertTrue(s >= -1.0 && s <= 1.0,
+                "Chaque échantillon doit être compris entre -1 et 1");
+        }
+    }
+
+	@Test
+    void testSilenceProducesZeros() {
+        Note silence = new DummyNote(0.0, 1.0);
+        double[] samples = synth.synthesize(silence, 120, 1.0);
+
+        for (double s : samples) {
+            assertEquals(0.0, s, "Les silences doivent être silencieux (0.0)");
+        }
+    }
+	
+	@Test
+    void testVolumeAffectsAmplitude() {
+        Note note = new DummyNote(440.0, 1.0);
+        double[] samplesLow = synth.synthesize(note, 120, 0.5);
+        double[] samplesHigh = synth.synthesize(note, 120, 1.0);
+
+        // On compare les amplitudes moyennes
+        double avgLow = averageAbs(samplesLow);
+        double avgHigh = averageAbs(samplesHigh);
+
+        assertTrue(avgHigh > avgLow, "Le volume plus élevé doit produire une amplitude moyenne plus grande");
+    }
+	
+	
+}
