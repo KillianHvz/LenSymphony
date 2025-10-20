@@ -17,12 +17,12 @@ public class RestNote implements Note {
         this.value = value;
     }
     /**
-     * Retourne la fréquence associée à cette note.
+     * Returns the frequency associated with this note.
      *
-     * Comme il s’agit d’une note de silence, la fréquence est toujours égale à 0 Hz.
+     * As this is a rest note, the frequency is always equal to 0 Hz.
      * 
      *
-     * @return {@code 0.0}, car une note de silence ne produit aucun son.
+     * @return {@code 0.0}, as a rest note does not produce any sound.
      */
     @Override
     public double getFrequency() {
