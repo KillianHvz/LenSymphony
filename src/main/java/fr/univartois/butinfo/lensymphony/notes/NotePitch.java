@@ -176,4 +176,14 @@ public final class NotePitch {
         return frequency;
     }
 
+    /**
+     * Returns a string representation of this NotePitch.
+     * @return A readable representation of the pitch.
+     */
+    @Override
+    public String toString() {
+        return pitchClass.toString() + octave;
+    }
+
+
 }
