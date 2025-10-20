@@ -84,6 +84,52 @@ interface AbstractNoteFactory {
 NotePitch o-- PitchClass
 AbstractNoteFactory --> Note : << creates >>
 
+class RestNote implements Note {
+    - value : NoteValue
+
+    + RestNote(value: NoteValue)
+    + getFrequency() : double
+    + getDuration(tempo: int): int
+}
+
+RestNote ..|> Note
+RestNote --> NoteValue : use
+
+class MusicalNote implements Note {
+    - pitch : NotePitch
+    - value : NoteValue
+
+    + MusicalNote(pitch: NotePitch, value: NoteValue)
+    + getPitch() : NotePitch
+    + getValue() : NoteValue
+    + getFrequency() : double
+    + getDuration(tempo: int) : int
+    + toString() : String
+}
+
+MusicalNote ..|>
+MusicalNote --> NotePitch : utilise
+MusicalNote --> NoteValue : utilise
+
+class SimpleNoteFactory implements AbstractNoteFactory {
+    - {static} instance : SimpleNoteFactory
+
+    - SimpleNoteFactory()
+    + {static} getInstance : SimpleNoteFactory
+    + createNote(pitch: NotePitch, value: NoteValue) : Note
+    + createRest(value: NoteValue) : Note
+    + createDottedNote(note: Note): Note
+    + createFermataOn(note : Note): Note
+    + createTiedNotes(notes : List<Note>): Note
+
+}
+noteFactory ..|> AbstractNoteFactory
+noteFactory --> Note : crée
+noteFactory --> NotePitch : utilise
+noteFactory --> NoteValue : utilise
+noteFactory --> MusicalNote : crée
+noteFactory --> RestNote : crée
+
 ' ------- '
 ' Parsing '
 ' ------- '
@@ -128,6 +174,16 @@ class SimpleMusicSynthesizer implements MusicSynthesizer {
 
 SimpleMusicSynthesizer o-- "*" Note
 SimpleMusicSynthesizer o-- "1" NoteSynthesizer
+
+class PureNoteSynthesizer implements NoteSynthesizer {
+    - {static} instance : PureNoteSynthesizer
+    
+    - PureNoteSynthesizer()
+    + {static} getInstance() : PureNoteSynthesizer
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+PureNoteSynthesizer --> NoteSynthesizer : use
 
 ' ------------ '
 ' Main classes '
