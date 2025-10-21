@@ -42,7 +42,7 @@ public class Staff implements Iterable<Note>{
      *
      * @param note The note to be added.
      */
-    private void addNote(Note note) {
+    public void addNote(Note note) {
         notes.add(note);
     }
     /**
@@ -50,7 +50,7 @@ public class Staff implements Iterable<Note>{
      *
      * @return L’instrument utilisé pour jouer la portée.
      */
-    private Instrument getInstrument() {
+    public Instrument getInstrument() {
         return this.instrument;
     }
     /**
