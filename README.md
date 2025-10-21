@@ -140,6 +140,31 @@ class TiedNote implements Note {
 }
 TiedNote ..|> Note
 
+class Staff implements Iterable<Note> {
+    - instrument : Instrument
+    - notes : List<Note>
+
+    + Staff(instrument : Instrument)
+    + addNote(note : Note) : void
+    + getInstrument() : Instrument
+    + iterator() : Iterator<Note>
+}
+
+Staff ..|> Iterable<Note>
+Staff --> Instrument
+Staff *-- Note
+
+enum Instrument {
+    - synthesizer : NoteSynthesizer
+
+    + PIANO
+    + Instrument(synthesizer : NoteSynthesizer)
+    + getSynthesizer() : NoteSynthesizer
+}
+
+Instrument --> NoteSynthesizer
+
+
 ' ------- '
 ' Parsing '
 ' ------- '
@@ -228,9 +253,9 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a note/silence value                 |                             |         |
 | -Representation of a musical note                       |                             |     Killian      |
 | -Representation of a silence                            |                             |     Enzo      |
-| Representation of a point on a note                    |                             |           |
-| Representation of a tie between notes                  |                             |           |
-| Representation of a staff                              |                             |           |
+| Representation of a point on a note                    |                             |        Killian   |
+| Representation of a tie between notes                  |                             |      Léo     |
+| Representation of a staff                              |                             |      Enzo     |
 | Traversal of notes/silences in a staff                 |                             |           |
 | Representation of a musical piece                      |                             |           |
 | -Creation of musical elements (notes, silences)         |                             |     Killian, Enzo     |
