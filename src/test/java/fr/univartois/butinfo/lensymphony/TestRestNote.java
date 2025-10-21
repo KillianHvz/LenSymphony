@@ -65,7 +65,4 @@ public class TestRestNote {
                 "La RestNote doit conserver la bonne valeur de note");
     }
 }
-<<<<<<< HEAD
-=======
 
->>>>>>> 6eb1d1541bcc26ff53ca328ed1c46583873b3c6c
