@@ -45,17 +45,16 @@ public class PureNoteSynthesizer implements NoteSynthesizer {
      */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
+        // Duration in seconds (converted from milliseconds)
+        double durationSeconds = note.getDuration(tempo) / 1000.0;
         // If it's a silent note (rest)
         if (note.getFrequency() == 0) {
-            int silenceLength = (int) (SAMPLE_RATE * (note.getDuration(tempo) / 1000.0));
+            int silenceLength = (int) (SAMPLE_RATE * durationSeconds);
             return new double[silenceLength];
         }
 
         // Frequency of the note (in Hz)
         double frequency = note.getFrequency();
-
-        // Duration in seconds (converted from milliseconds)
-        double durationSeconds = note.getDuration(tempo) / 1000.0;
 
         // Number of samples to generate
         int numberOfSamples = (int) (SAMPLE_RATE * durationSeconds);
