@@ -11,6 +11,7 @@ import java.util.ArrayList;
 /**
  * Unit tests for {@link CompositeMusicSynthesizer}.
  */
+
 class CompositeMusicSynthesizerTest {
 
     private TestSynthesizer synth1;
