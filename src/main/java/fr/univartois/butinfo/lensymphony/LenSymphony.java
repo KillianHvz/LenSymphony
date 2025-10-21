@@ -36,7 +36,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.PureNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
 
 /**
- * The LenSymphony class provides a simple application to synthesize and play music from a
+ * The LenSymphony class provides a simple ap, plication to synthesize and play music from a
  * MusicXML file.
  * This file must be provided as a command line argument to the application.
  *
