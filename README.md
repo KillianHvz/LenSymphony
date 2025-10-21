@@ -130,6 +130,16 @@ noteFactory --> NoteValue : utilise
 noteFactory --> MusicalNote : crée
 noteFactory --> RestNote : crée
 
+class TiedNote implements Note {
+    - notes : List<Note>
+
+    + TiedNote(List<Note> notes)
+    + getFrequency() : double
+    + getDuration(int tempo) : int
+
+}
+TiedNote ..|> Note
+
 ' ------- '
 ' Parsing '
 ' ------- '
@@ -200,6 +210,7 @@ class LenSymphony {
     - {static} noteSynthesizer: NoteSynthesizer
     + {static} main(args: String[]): void
 }
+
 
 Example --> AbstractNoteFactory : << uses >>
 Example --> MusicXMLSaxParser : << uses >>
