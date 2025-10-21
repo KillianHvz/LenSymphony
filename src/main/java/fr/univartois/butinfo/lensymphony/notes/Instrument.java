@@ -9,6 +9,8 @@ package fr.univartois.butinfo.lensymphony.notes;
 
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
+
 
 /**
  * The type instrument
@@ -18,8 +20,12 @@ import fr.univartois.butinfo.lensymphony.synthesizer.PureNoteSynthesizer;
  * @version 0.1.0
  */
 public enum Instrument {
-      PIANO(PureNoteSynthesizer.getInstance());
-     /**
+    PIANO(PureNoteSynthesizer.getInstance()),
+
+    HARMONIC_PIANO(new HarmonicNoteSynthesizer(PureNoteSynthesizer.getInstance(), 10));
+
+
+    /**
       * The synthesiser associated with this instrument.
      */
       private final NoteSynthesizer synthesizer;
