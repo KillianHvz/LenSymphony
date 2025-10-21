@@ -32,7 +32,7 @@ public class HarmonicNoteSynthesizer implements NoteSynthesizer {
 
         double frequency = note.getFrequency();
         double duration = note.getDuration(tempo);
-        int numberOfSamples = samples.length; // ✅ on n’utilise plus un second tableau
+        int numberOfSamples = samples.length; //  on n’utilise plus un second tableau
 
         // On enrichit le signal avec les harmoniques
         for (int i = 0; i < numberOfSamples; i++) {
