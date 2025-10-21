@@ -1,3 +1,4 @@
+
 package fr.univartois.butinfo.lensymphony.notes;
 
 /**
@@ -40,5 +41,6 @@ public class RestNote implements Note {
         return value.duration(tempo);
     }
 }
+
 
 

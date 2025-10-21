@@ -60,11 +60,10 @@ public final class SimpleNoteFactory implements AbstractNoteFactory {
 
     /**
      * Creates a dotted note from the given note.
-     * (Not yet implemented in this sprint.)
      */
     @Override
     public Note createDottedNote(Note note) {
-        return null;
+        return new DottedNote(note);
     }
 
     /**
@@ -73,7 +72,7 @@ public final class SimpleNoteFactory implements AbstractNoteFactory {
      */
     @Override
     public Note createFermataOn(Note note) {
-        return null;
+        return new Fermata(note);
     }
 
     /**
