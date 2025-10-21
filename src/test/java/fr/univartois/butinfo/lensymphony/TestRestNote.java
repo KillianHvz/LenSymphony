@@ -16,7 +16,11 @@ import static org.junit.jupiter.api.Assertions.*;
 public class TestRestNote {
 
     /**
+<<<<<<< HEAD
      * Checks that the frequency of a RestNote is always equal to 0.
+=======
+     * Vérifie que la fréquence d'une RestNote est toujours égale à 0.
+>>>>>>> 6eb1d1541bcc26ff53ca328ed1c46583873b3c6c
      */
     @Test
     public void testGetFrequencyShouldReturnZero() {
@@ -26,8 +30,13 @@ public class TestRestNote {
     }
 
     /**
+<<<<<<< HEAD
      * Checks that the duration of a RestNote is calculated correctly
      * based on the tempo and the note value.
+=======
+     * Vérifie que la durée d'une RestNote est calculée correctement
+     * en fonction du tempo et de la valeur de la note.
+>>>>>>> 6eb1d1541bcc26ff53ca328ed1c46583873b3c6c
      */
     @Test
     public void testGetDurationReturnsExpectedValue() {
@@ -41,8 +50,13 @@ public class TestRestNote {
     }
 
     /**
+<<<<<<< HEAD
      * Checks that the value of the note used to create the RestNote
      * is the same as the one stored internally.
+=======
+     * Vérifie que la valeur de la note utilisée pour créer la RestNote
+     * est bien celle stockée en interne.
+>>>>>>> 6eb1d1541bcc26ff53ca328ed1c46583873b3c6c
      */
     @Test
     public void testRestNoteStoresCorrectValue() {
@@ -51,3 +65,7 @@ public class TestRestNote {
                 "La RestNote doit conserver la bonne valeur de note");
     }
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6eb1d1541bcc26ff53ca328ed1c46583873b3c6c

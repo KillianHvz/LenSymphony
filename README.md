@@ -84,6 +84,87 @@ interface AbstractNoteFactory {
 NotePitch o-- PitchClass
 AbstractNoteFactory --> Note : << creates >>
 
+class RestNote implements Note {
+    - value : NoteValue
+
+    + RestNote(value: NoteValue)
+    + getFrequency() : double
+    + getDuration(tempo: int): int
+}
+
+RestNote ..|> Note
+RestNote --> NoteValue : use
+
+class MusicalNote implements Note {
+    - pitch : NotePitch
+    - value : NoteValue
+
+    + MusicalNote(pitch: NotePitch, value: NoteValue)
+    + getPitch() : NotePitch
+    + getValue() : NoteValue
+    + getFrequency() : double
+    + getDuration(tempo: int) : int
+    + toString() : String
+}
+
+MusicalNote ..|> Note
+MusicalNote --> NotePitch : utilise
+MusicalNote --> NoteValue : utilise
+
+class SimpleNoteFactory implements AbstractNoteFactory {
+    - {static} instance : SimpleNoteFactory
+
+    - SimpleNoteFactory()
+    + {static} getInstance : SimpleNoteFactory
+    + createNote(pitch: NotePitch, value: NoteValue) : Note
+    + createRest(value: NoteValue) : Note
+    + createDottedNote(note: Note): Note
+    + createFermataOn(note : Note): Note
+    + createTiedNotes(notes : List<Note>): Note
+
+}
+noteFactory ..|> AbstractNoteFactory
+noteFactory --> Note : crée
+noteFactory --> NotePitch : utilise
+noteFactory --> NoteValue : utilise
+noteFactory --> MusicalNote : crée
+noteFactory --> RestNote : crée
+
+class TiedNote implements Note {
+    - notes : List<Note>
+
+    + TiedNote(List<Note> notes)
+    + getFrequency() : double
+    + getDuration(int tempo) : int
+
+}
+TiedNote ..|> Note
+
+class Staff {
+    - instrument : Instrument
+    - notes : List<Note>
+
+    + Staff(instrument : Instrument)
+    + addNote(note : Note) : void
+    + getInstrument() : Instrument
+    + iterator() : Iterator<Note>
+}
+
+Staff ..|> Iterable
+Staff --> Instrument
+Staff *-- Note
+
+enum Instrument {
+    - synthesizer : NoteSynthesizer
+
+    + PIANO
+    + Instrument(synthesizer : NoteSynthesizer)
+    + getSynthesizer() : NoteSynthesizer
+}
+
+Instrument --> NoteSynthesizer
+
+
 ' ------- '
 ' Parsing '
 ' ------- '
@@ -129,6 +210,16 @@ class SimpleMusicSynthesizer implements MusicSynthesizer {
 SimpleMusicSynthesizer o-- "*" Note
 SimpleMusicSynthesizer o-- "1" NoteSynthesizer
 
+class PureNoteSynthesizer implements NoteSynthesizer {
+    - {static} instance : PureNoteSynthesizer
+    
+    - PureNoteSynthesizer()
+    + {static} getInstance() : PureNoteSynthesizer
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+PureNoteSynthesizer --> NoteSynthesizer : use
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
@@ -145,6 +236,7 @@ class LenSymphony {
     + {static} main(args: String[]): void
 }
 
+
 Example --> AbstractNoteFactory : << uses >>
 Example --> MusicXMLSaxParser : << uses >>
 Example --> NoteSynthesizer : << uses >>
@@ -157,17 +249,17 @@ LenSymphony --> NoteSynthesizer : << uses >>
 
 | Features                                               | Design Pattern(s) (?)       | Author(s) |
 |--------------------------------------------------------|-----------------------------|-----------|
-| Representation of a note's pitch (name + octave)       |                             |           |
-| Representation of a note/silence value                 |                             |           |
-| -Representation of a musical note                       |                             |           |
-| -Representation of a silence                            |                             |           |
-| Representation of a point on a note                    |                             |           |
-| Representation of a tie between notes                  |                             |           |
-| Representation of a staff                              |                             |           |
+| Representation of a note's pitch (name + octave)       |                             |          |
+| Representation of a note/silence value                 |                             |         |
+| -Representation of a musical note                       |                             |     Killian      |
+| -Representation of a silence                            |                             |     Enzo      |
+| Representation of a point on a note                    |                             |        Killian   |
+| Representation of a tie between notes                  |                             |      Léo     |
+| Representation of a staff                              |                             |      Enzo     |
 | Traversal of notes/silences in a staff                 |                             |           |
 | Representation of a musical piece                      |                             |           |
-| -Creation of musical elements (notes, silences)         |                             |           |
-| -Generation of the "pure" sound for a note              |                             |           |
+| -Creation of musical elements (notes, silences)         |                             |     Killian, Enzo     |
+| -Generation of the "pure" sound for a note              |                             |     Léo      |
 | Addition of harmonics to the sound of a note           |                             |           |
 | Application of an ADSR envelope to the sound of a note |                             |           |
 | Application of a vibrato to the sound of a note        |                             |           |
