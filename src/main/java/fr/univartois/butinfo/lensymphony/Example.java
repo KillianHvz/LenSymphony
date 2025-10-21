@@ -23,13 +23,13 @@
 
 package fr.univartois.butinfo.lensymphony;
 
-import java.util.List;
-
 import fr.univartois.butinfo.lensymphony.notes.*;
-import fr.univartois.butinfo.lensymphony.synthesizer.PureNoteSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.PureNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
+
+import java.util.List;
 
 /**
  * The Example class provides a simple example of how to synthesize and play music using

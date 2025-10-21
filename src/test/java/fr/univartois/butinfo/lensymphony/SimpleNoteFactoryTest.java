@@ -62,13 +62,22 @@ class SimpleNoteFactoryTest {
     }
 
     @Test
-    @DisplayName("createDottedNote should return null (not implemented yet)")
-    void testCreateDottedNoteReturnsNull() {
-        NotePitch pitch = NotePitch.of(PitchClass.A, 4);
-        NoteValue value = NoteValue.HALF;
-        Note note = new MusicalNote(pitch, value);
+    @DisplayName("Should create a DottedNote that lasts 1.5 times longer")
+    void testCreateDottedNote() {
+        SimpleNoteFactory factory = SimpleNoteFactory.getInstance();
+        NotePitch pitch = NotePitch.of(PitchClass.C, 4);
+        NoteValue value = NoteValue.QUARTER;
 
-        assertNull(factory.createDottedNote(note), "createDottedNote should return null for now");
+        Note baseNote = factory.createNote(pitch, value);
+        Note dottedNote = factory.createDottedNote(baseNote);
+
+        assertTrue(dottedNote instanceof DottedNote, "createDottedNote should return a DottedNote");
+
+        int baseDuration = baseNote.getDuration(120);
+        int dottedDuration = dottedNote.getDuration(120);
+
+        assertEquals(baseDuration * 1.5, dottedDuration, 1.0,
+                "A dotted note should last 1.5 times longer than the base note");
     }
 
     @Test
