@@ -95,13 +95,6 @@ public class CompositeMusicSynthesizer implements MusicSynthesizer {
         mixedSamples = new double[maxLength];
         for (int i = 0; i < maxLength; i++) {
             mixedSamples[i] = mixBuffer[i] / numSynthesizers;
-
-            // Clamp samples to [-1, 1]
-            if (mixedSamples[i] > 1.0) {
-                mixedSamples[i] = 1.0;
-            } else if (mixedSamples[i] < -1.0) {
-                mixedSamples[i] = -1.0;
-            }
         }
     }
 
