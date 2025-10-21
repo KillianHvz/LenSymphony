@@ -6,6 +6,7 @@ import java.util.List;
  * Represents a tied note in musical notation using the Composite pattern.
  * A tied note combines multiple notes of the same frequency into a single note
  * whose duration is the sum of the durations of all contained notes.
+ * @author Léo Monsterleet
  */
 public class TiedNote implements Note {
 
