@@ -72,7 +72,7 @@ public final class SimpleNoteFactory implements AbstractNoteFactory {
      */
     @Override
     public Note createFermataOn(Note note) {
-        return null;
+        return new Fermata(note);
     }
 
     /**
