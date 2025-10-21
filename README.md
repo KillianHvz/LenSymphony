@@ -229,6 +229,16 @@ class PureNoteSynthesizer implements NoteSynthesizer {
 
 PureNoteSynthesizer --> NoteSynthesizer : use
 
+class CompositeMusicSynthesizer implements MusicSynthesizer {
+    - synthesizers : List<MusicSynthesizer>
+    - mixedSamples : double[]
+
+    + CompositeMusicSynthesizer(synthesizers : List<MusicSynthesizer>)
+    + synthesize() : void
+    + getSamples() : double[]
+    + getSynthesizerCount() : int
+}
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
