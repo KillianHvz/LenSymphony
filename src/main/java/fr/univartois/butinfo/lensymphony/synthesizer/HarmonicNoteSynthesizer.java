@@ -23,7 +23,6 @@ public class HarmonicNoteSynthesizer implements NoteSynthesizer {
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         double[] baseSamples = baseSynthesizer.synthesize(note, tempo, volume);
-
         double frequency = note.getFrequency();
         double duration = note.getDuration(tempo);
         int numberOfSamples = (int) (SAMPLE_RATE * duration);
@@ -36,13 +35,13 @@ public class HarmonicNoteSynthesizer implements NoteSynthesizer {
 
             // We add harmonics starting from i=2
             for (int h = 1; h <= harmonicsCount; h++) {
+                System.out.println("i = " + i + " nOS = " + numberOfSamples + " h = " + h);
                 value += Math.sin(2 * Math.PI * h * frequency * t) / Math.sqrt(h);
             }
 
             // Average and volume application
-            samples[i] = (volume / harmonicsCount) * value * 2;
+            samples[i] = (volume / harmonicsCount) * value;
         }
-
-        return samples;
+        return baseSamples;
     }
 }

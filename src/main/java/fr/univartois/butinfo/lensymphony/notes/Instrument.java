@@ -22,28 +22,28 @@ import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
 public enum Instrument {
     PIANO(PureNoteSynthesizer.getInstance()),
 
-    HARMONIC_PIANO(new HarmonicNoteSynthesizer(PureNoteSynthesizer.getInstance(), 10));
+    ORGAN(new HarmonicNoteSynthesizer(PureNoteSynthesizer.getInstance(), 10));
 
 
     /**
-      * The synthesiser associated with this instrument.
+     * The synthesiser associated with this instrument.
      */
-      private final NoteSynthesizer synthesizer;
-      /**
-       * Constructor for the enumeration.
-       *
-       * @param synthesizer The synthesiser associated with the instrument.
-       */
-      Instrument(NoteSynthesizer synthesizer) {
-          this.synthesizer = synthesizer;
-      }
-      /**
-       * Returns the synthesiser associated with the instrument.
-       *
-       * @return The {@link NoteSynthesizer}.
-       */
-      public NoteSynthesizer getSynthesizer() {
-          return synthesizer;
-      }
+    private final NoteSynthesizer synthesizer;
+    /**
+     * Constructor for the enumeration.
+     *
+     * @param synthesizer The synthesiser associated with the instrument.
+     */
+    Instrument(NoteSynthesizer synthesizer) {
+        this.synthesizer = synthesizer;
+    }
+    /**
+     * Returns the synthesiser associated with the instrument.
+     *
+     * @return The {@link NoteSynthesizer}.
+     */
+    public NoteSynthesizer getSynthesizer() {
+        return synthesizer;
+    }
 }
 
