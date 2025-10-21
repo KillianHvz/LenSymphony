@@ -1,82 +1,64 @@
-package fr.univartois.butinfo.lensymphony;
+package fr.univartois.butinfo.lensymphony.synthesizer;
 
-import fr.univartois.butinfo.lensymphony.notes.*;
-import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
-import fr.univartois.butinfo.lensymphony.synthesizer.PureNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.notes.MusicalNote;
+import fr.univartois.butinfo.lensymphony.notes.Note;
+import fr.univartois.butinfo.lensymphony.notes.NotePitch;
+import fr.univartois.butinfo.lensymphony.notes.NoteValue;
+import fr.univartois.butinfo.lensymphony.notes.PitchClass;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Unit tests for {@link HarmonicNoteSynthesizer}.
+ * Tests for the {@link HarmonicNoteSynthesizer} class.
  *
- * @author Killian Havez
- * @version 0.1.0
+ * @author Killian
  */
 public class HarmonicNoteSynthesizerTest {
 
     private Note note;
-    private int tempo;
-    private double volume;
-    private NoteSynthesizer baseSynth;
-    private HarmonicNoteSynthesizer harmonicSynth;
+    private NoteSynthesizer baseSynthesizer;
+    private HarmonicNoteSynthesizer harmonicSynthesizer;
 
     @BeforeEach
     void setUp() {
+        // Une note de La4 (440 Hz), durée noire
         note = new MusicalNote(NotePitch.of(PitchClass.A, 4), NoteValue.QUARTER);
-        tempo = 120; // 120 BPM
-        volume = 1.0;
 
-        baseSynth = PureNoteSynthesizer.getInstance();
-        harmonicSynth = new HarmonicNoteSynthesizer(baseSynth, 10);
+        baseSynthesizer = PureNoteSynthesizer.getInstance();
+        harmonicSynthesizer = new HarmonicNoteSynthesizer(baseSynthesizer, 5);
     }
 
     @Test
-    void testSampleCountIsCorrect() {
-        double[] samples = harmonicSynth.synthesize(note, tempo, volume);
-        int expectedLength = (int) (NoteSynthesizer.SAMPLE_RATE * note.getDuration(tempo));
-
-        assertEquals(expectedLength, samples.length,
-                "The harmonic synthesizer should generate the correct number of samples");
+    void testHarmonicSynthesizeNotNull() {
+        double[] result = harmonicSynthesizer.synthesize(note, 120, 1.0);
+        assertNotNull(result, "The result should not be null");
+        assertTrue(result.length > 0, "The synthesized signal should have samples");
     }
 
     @Test
-    void testGeneratedSoundIsNotSilent() {
-        double[] samples = harmonicSynth.synthesize(note, tempo, volume);
+    void testHarmonicHasSameLengthAsBase() {
+        double[] base = baseSynthesizer.synthesize(note, 120, 1.0);
+        double[] harmonic = harmonicSynthesizer.synthesize(note, 120, 1.0);
+        assertEquals(base.length, harmonic.length, "Harmonic and base signals must have the same length");
+    }
 
-        boolean hasNonZero = false;
-        for (double s : samples) {
-            if (Math.abs(s) > 1e-6) {
-                hasNonZero = true;
-                break;
-            }
+    @Test
+    void testHarmonicAddsEnergy() {
+        double[] base = baseSynthesizer.synthesize(note, 120, 1.0);
+        double[] harmonic = harmonicSynthesizer.synthesize(note, 120, 1.0);
+
+        double baseEnergy = 0.0;
+        double harmonicEnergy = 0.0;
+
+        for (int i = 0; i < base.length; i++) {
+            baseEnergy += Math.abs(base[i]);
+            harmonicEnergy += Math.abs(harmonic[i]);
         }
 
-        assertTrue(hasNonZero, "Generated sound should not be silent");
-    }
-
-    @Test
-    void testHarmonicAddsComplexity() {
-        double[] pureSamples = baseSynth.synthesize(note, tempo, volume);
-        double[] harmonicSamples = harmonicSynth.synthesize(note, tempo, volume);
-
-        double pureEnergy = computeSignalEnergy(pureSamples);
-        double harmonicEnergy = computeSignalEnergy(harmonicSamples);
-
-        assertNotEquals(pureEnergy, harmonicEnergy, 1e-6,
-                "Harmonic synthesizer should produce a different (richer) sound");
-    }
-
-    /**
-     * Calculates the average energy of a signal (sum of the squares of the samples).
-     */
-    private double computeSignalEnergy(double[] samples) {
-        double sum = 0.0;
-        for (double s : samples) {
-            sum += s * s;
-        }
-        return sum / samples.length;
+        // Le signal harmonique doit être plus "riche"
+        assertTrue(harmonicEnergy > baseEnergy,
+                "Harmonic synthesizer should produce a more complex (energetic) sound");
     }
 }
