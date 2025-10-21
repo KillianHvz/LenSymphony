@@ -98,7 +98,7 @@ public final class LenSymphony {
 
         // Synthesizing and playing the music.
         // TODO: Use the musical score instead of the parsed data directly.
-        MusicSynthesizer musicSynthetizer = new SimpleMusicSynthesizer(handler.getTempo(), handler.getNotes(), noteSynthesizer);
+        MusicSynthesizer musicSynthetizer = new SimpleMusicSynthesizer(score.getTempo(), handler.getNotes(), noteSynthesizer);
         musicSynthetizer.synthesize();
         musicSynthetizer.play();
     }

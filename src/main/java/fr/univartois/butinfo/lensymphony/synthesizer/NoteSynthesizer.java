@@ -50,5 +50,5 @@ public interface NoteSynthesizer {
      * @return An array of audio sample representing the synthesized note.
      */
     double[] synthesize(Note note, int tempo, double volume);
-
+    
 }
