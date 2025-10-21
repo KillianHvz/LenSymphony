@@ -164,6 +164,15 @@ enum Instrument {
 
 Instrument --> NoteSynthesizer
 
+class Fermata implements Note {
+    - note : Note
+
+    + Fermata(note : Note)
+    + getFrequency() : double
+    + getDuration() : int
+}
+Fermata ..|> Note
+
 
 ' ------- '
 ' Parsing '
