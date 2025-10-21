@@ -239,6 +239,8 @@ class CompositeMusicSynthesizer implements MusicSynthesizer {
     + getSynthesizerCount() : int
 }
 
+CompositeMusicSynthesizer ..|> MusicSynthesizer
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
