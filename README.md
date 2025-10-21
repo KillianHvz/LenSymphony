@@ -140,7 +140,7 @@ class TiedNote implements Note {
 }
 TiedNote ..|> Note
 
-class Staff implements Iterable<Note> {
+class Staff {
     - instrument : Instrument
     - notes : List<Note>
 
@@ -150,7 +150,7 @@ class Staff implements Iterable<Note> {
     + iterator() : Iterator<Note>
 }
 
-Staff ..|> Iterable<Note>
+Staff ..|> Iterable
 Staff --> Instrument
 Staff *-- Note
 
