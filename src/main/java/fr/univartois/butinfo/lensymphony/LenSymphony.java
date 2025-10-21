@@ -36,7 +36,7 @@ import fr.univartois.butinfo.lensymphony.synthesizer.PureNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
 
 /**
- * The LenSymphony class provides a simple application to synthesize and play music from a
+ * The LenSymphony class provides a simple ap, plication to synthesize and play music from a
  * MusicXML file.
  * This file must be provided as a command line argument to the application.
  *
@@ -98,7 +98,7 @@ public final class LenSymphony {
 
         // Synthesizing and playing the music.
         // TODO: Use the musical score instead of the parsed data directly.
-        MusicSynthesizer musicSynthetizer = new SimpleMusicSynthesizer(handler.getTempo(), handler.getNotes(), noteSynthesizer);
+        MusicSynthesizer musicSynthetizer = new SimpleMusicSynthesizer(score.getTempo(), handler.getNotes(), noteSynthesizer);
         musicSynthetizer.synthesize();
         musicSynthetizer.play();
     }
