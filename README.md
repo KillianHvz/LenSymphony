@@ -164,6 +164,15 @@ enum Instrument {
 
 Instrument --> NoteSynthesizer
 
+class Fermata implements Note {
+    - note : Note
+
+    + Fermata(note : Note)
+    + getFrequency() : double
+    + getDuration() : int
+}
+Fermata ..|> Note
+
 
 ' ------- '
 ' Parsing '
@@ -219,6 +228,18 @@ class PureNoteSynthesizer implements NoteSynthesizer {
 }
 
 PureNoteSynthesizer --> NoteSynthesizer : use
+
+class CompositeMusicSynthesizer implements MusicSynthesizer {
+    - synthesizers : List<MusicSynthesizer>
+    - mixedSamples : double[]
+
+    + CompositeMusicSynthesizer(synthesizers : List<MusicSynthesizer>)
+    + synthesize() : void
+    + getSamples() : double[]
+    + getSynthesizerCount() : int
+}
+
+CompositeMusicSynthesizer ..|> MusicSynthesizer
 
 ' ------------ '
 ' Main classes '
