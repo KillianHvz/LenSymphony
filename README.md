@@ -308,7 +308,7 @@ LenSymphony --> Staff : << uses >>
 | Representation of a point on a note                    |                             |        Killian   |
 | Representation of a tie between notes                  |                 Singleton            |      Léo     |
 | Representation of a staff                              |                    Iterator         |      Enzo     |
-| Traversal of notes/silences in a staff                 |                             |           |   Enzo
+| Traversal of notes/silences in a staff                 |                             |    Enzo       |  
 | Representation of a musical piece                      |                      Iterator       |     Killian      |
 | -Creation of musical elements (notes, silences)         |                             |     Killian, Enzo     |
 | -Generation of the "pure" sound for a note              |                             |     Léo      |
