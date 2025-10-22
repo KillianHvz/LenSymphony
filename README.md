@@ -161,6 +161,12 @@ enum Instrument {
 
     + PIANO
     + ORGAN
+    + VIOLIN
+    + GUITAR
+    + PIANO
+    + FLUTE
+    + TAMTAM
+    + MARACAS
     + Instrument(synthesizer : NoteSynthesizer)
     + getSynthesizer() : NoteSynthesizer
 }
@@ -212,7 +218,10 @@ interface NoteSynthesizer {
 }
 
 abstract class AbstractNoteSynthesizer implements NoteSynthesizer {
-    # harmonicsCount: int
+    # baseSynth : NoteSynthesizer
+
+    # AbstractNoteSynthesizer(baseSynth : NoteSynthesizer)
+    + synthesize(note : Note, tempo : int, volume : double)
 }
 
 class PureNoteSynthesizer implements NoteSynthesizer {
@@ -227,19 +236,20 @@ PureNoteSynthesizer --> NoteSynthesizer : use
 
 
 class HarmonicNoteSynthesizer extends AbstractNoteSynthesizer {
-    - baseSynthesizer : NoteSynthesizer
-    + HarmonicNoteSynthesizer(baseSynthesizer : NoteSynthesizer, harmonicsCount : int)
+    - harmonicsCount : int
+    
+    + HarmonicNoteSynthesizer(baseSynth : NoteSynthesizer, harmonicsCount : int)
     + synthesize(note : Note, tempo : int, volume : double) : double[]
 }
 HarmonicNoteSynthesizer --> NoteSynthesizer : << decorates >>
 
 
 class ADSRNoteSynthesizer extends AbstractNoteSynthesizer {
-    - baseSynth : NoteSynthesizer
     - attack : double
     - decay : double
     - sustain : double
     - release : double
+
     + ADSRNoteSynthesizer(baseSynth : NoteSynthesizer, attack : double, decay : double, sustain : double, release : double)
     + synthesize(note : Note, tempo : int, volume : double) : double[]
 }
@@ -280,19 +290,17 @@ class CompositeMusicSynthesizer implements MusicSynthesizer {
 
 class NoiseSynthesizer extends AbstractNoteSynthesizer {
     - intensity : double
-    - noteSynthesizer : NoteSynthesizer
     - random : Random
 
-    + NoiseSynthesizer(intensity : double , noteSynthesizer NoteSynthesizer)
+    + NoiseSynthesizer(intensity : double , baseSynth : NoteSynthesizer)
     + synthesize(note : Note, tempo : int, volume : double)
 }
 
 class VibratoSynthesizer extends AbstractNoteSynthesizer {
     - depth : double
     - speed : double
-    - noteSynthesizer : NoteSynthesizer
 
-    + VibratoSynthesizer(depth : double, speed : double, noteSynthesizer : NoteSynthesizer)
+    + VibratoSynthesizer(depth : double, speed : double, baseSynth : NoteSynthesizer)
     + synthesize(note : Note, tempo : int, volume : double)
 }
 
