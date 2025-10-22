@@ -27,18 +27,18 @@ public class HarmonicNoteSynthesizer implements NoteSynthesizer {
 
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        // On récupère le signal de base et on le modifie directement
-        double[] samples = baseSynthesizer.synthesize(note, tempo, volume);
+// We retrieve the basic signal and modify it directly.
+    double[] samples = baseSynthesizer.synthesize(note, tempo, volume);
 
         double frequency = note.getFrequency();
         double duration = note.getDuration(tempo);
         int numberOfSamples = samples.length; //  on n’utilise plus un second tableau
 
-        // On enrichit le signal avec les harmoniques
+        // We enrich the signal with harmonics.
         for (int i = 0; i < numberOfSamples; i++) {
             double t = i / (double) SAMPLE_RATE;
 
-            // Ajoute les harmoniques à la valeur existante
+            // Adds harmonics to the existing value
             for (int h = 2; h <= harmonicsCount; h++) {
                 samples[i] += (volume / harmonicsCount)
                         * Math.sin(2 * Math.PI * h * frequency * t) / Math.sqrt(h);
