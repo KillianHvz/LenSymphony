@@ -17,7 +17,7 @@ import java.util.Random;
  * <p>This class follows the decorator pattern, allowing noise to be added to any
  * existing NoteSynthesizer implementation without modifying the original synthesizer.</p>
  *
- * @author Your Name
+ * @author Léo Monsterleet
  * @version 1.0
  */
 public class NoiseSynthesizer extends AbstractNoteSynthesizer {
@@ -90,15 +90,8 @@ public class NoiseSynthesizer extends AbstractNoteSynthesizer {
         double[] noiseSamples = new double[originalSamples.length];
         for (int i = 0; i < originalSamples.length; i++) {
             // Generate random noise between -intensity and +intensity
-            double noiseValue = (random.nextDouble() * 2 - 1) * intensity;
+            double noiseValue = random.nextDouble(-intensity, intensity);
             noiseSamples[i] = originalSamples[i] + noiseValue;
-
-            // Ensure the sample stays within valid range [-1.0, 1.0]
-            if (noiseSamples[i] > 1.0) {
-                noiseSamples[i] = 1.0;
-            } else if (noiseSamples[i] < -1.0) {
-                noiseSamples[i] = -1.0;
-            }
         }
         return noiseSamples;
     }
