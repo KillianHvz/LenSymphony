@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * @version 0.1.0
  */
 @DisplayName("Tests for PureNoteSynthesizer")
-class PureTest {
+class PureNoteSynthesizerTest {
 
     private PureNoteSynthesizer synthesizer;
     private static final int SAMPLE_RATE = 44100;
