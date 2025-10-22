@@ -7,6 +7,7 @@
 
 package fr.univartois.butinfo.lensymphony.notes;
 
+import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicsComplex;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
@@ -24,7 +25,9 @@ public enum Instrument {
 
     ORGAN(new HarmonicNoteSynthesizer(PureNoteSynthesizer.getInstance(), 10));
 
-
+    VIOLON(new HarmonicsComplex());
+    GUITARE();
+    FLUTE();
     /**
      * The synthesiser associated with this instrument.
      */
