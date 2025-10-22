@@ -308,14 +308,14 @@ LenSymphony --> Staff : << uses >>
 | Representation of a point on a note                    |                             |        Killian   |
 | Representation of a tie between notes                  |                 Singleton            |      Léo     |
 | Representation of a staff                              |                    Iterator         |      Enzo     |
-| Traversal of notes/silences in a staff                 |                             |           |
+| Traversal of notes/silences in a staff                 |                             |           |   Enzo
 | Representation of a musical piece                      |                      Iterator       |     Killian      |
 | -Creation of musical elements (notes, silences)         |                             |     Killian, Enzo     |
 | -Generation of the "pure" sound for a note              |                             |     Léo      |
-| Addition of harmonics to the sound of a note           |                             |     Enzo      |
-| Application of an ADSR envelope to the sound of a note |                             |     Killian     |
-| Application of a vibrato to the sound of a note        |                             |           |
-| Addition of random noise to the sound of a note        |                             |           |
+| Addition of harmonics to the sound of a note           |           Decorator                   |     Enzo      |
+| Application of an ADSR envelope to the sound of a note |           Decorator                  |     Killian     |
+| Application of a vibrato to the sound of a note        |           Decorator                   |    Léo       |
+| Addition of random noise to the sound of a note        |           Decorator                   |    Léo       |
 | Synthesis of the bass drum sound                       |                             |           |
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          |                             |           |
