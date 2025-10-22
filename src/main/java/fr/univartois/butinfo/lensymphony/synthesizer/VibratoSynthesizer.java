@@ -5,15 +5,15 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
 /**
  * A decorator class that adds vibrato effect to an existing NoteSynthesizer.
  *
- * <p>Vibrato is a musical effect consisting of a regular, pulsating change of pitch.
+ * Vibrato is a musical effect consisting of a regular, pulsating change of pitch.
  * It is characterized by a depth (amplitude) and speed (frequency) according to the formula:
- * ∇(t) = depth · sin(2π · speed · t)</p>
+ * ∇(t) = depth · sin(2π · speed · t)
  *
- * <p>The modified sound is produced by combining the original samples with the vibrato values:
- * s′(t) = s(t) + ∇(t)</p>
+ * The modified sound is produced by combining the original samples with the vibrato values:
+ * s′(t) = s(t) + ∇(t)
  *
- * <p>This class follows the decorator pattern, allowing vibrato to be added to any
- * existing NoteSynthesizer implementation without modifying the original synthesizer.</p>
+ * This class follows the decorator pattern, allowing vibrato to be added to any
+ * existing NoteSynthesizer implementation without modifying the original synthesizer.
  *
  * @author Léo Monsterleet
  * @version 1.0
@@ -33,33 +33,27 @@ public class VibratoSynthesizer extends AbstractNoteSynthesizer {
     private final double speed;
 
     /**
-     * The decorated NoteSynthesizer to which the vibrato effect will be applied.
-     */
-    private final NoteSynthesizer noteSynthesizer;
-
-    /**
      * Constructs a new VibratoSynthesizer with the specified parameters.
      *
      * @param depth the depth (amplitude) of the vibrato effect.
      *        Must be a positive value.
      * @param speed the speed (frequency) of the vibrato effect in Hertz.
      *        Must be a positive value.
-     * @param noteSynthesizer the NoteSynthesizer to be decorated with vibrato effect.
+     * @param baseSynth the NoteSynthesizer to be decorated with vibrato effect.
      *        Cannot be null.
      * @throws IllegalArgumentException if depth or speed are not positive values,
      *         or if noteSynthesizer is null
      */
-    public VibratoSynthesizer(double depth, double speed, NoteSynthesizer noteSynthesizer) {
-        super(0);
+    public VibratoSynthesizer(double depth, double speed, NoteSynthesizer baseSynth) {
+        super(baseSynth);
         if (depth <= 0 || speed <= 0) {
             throw new IllegalArgumentException("Depth and speed must be positive values");
         }
-        if (noteSynthesizer == null) {
+        if (baseSynth == null) {
             throw new IllegalArgumentException("NoteSynthesizer cannot be null");
         }
         this.depth = depth;
         this.speed = speed;
-        this.noteSynthesizer = noteSynthesizer;
     }
 
     /**
@@ -86,7 +80,7 @@ public class VibratoSynthesizer extends AbstractNoteSynthesizer {
      */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        double[] originalSamples = noteSynthesizer.synthesize(note, tempo, volume);
+        double[] originalSamples = baseSynth.synthesize(note, tempo, volume);
 
         double[] vibratoSamples = new double[originalSamples.length];
         for (int i = 0; i < originalSamples.length; i++) {

@@ -1,16 +1,9 @@
-/**
- * Ce fichier fait partie du projet lensymphony-sae.
- *
- * (c) 2025 enzo.lebas
- * Tous droits réservés.
- */
-
 package fr.univartois.butinfo.lensymphony.notes;
 
-import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicsComplex;
 import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.PureNoteSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.*;
 
 
 /**
@@ -21,17 +14,128 @@ import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
  * @version 0.1.0
  */
 public enum Instrument {
-    PIANO(PureNoteSynthesizer.getInstance()),
 
-    ORGAN(new HarmonicNoteSynthesizer(PureNoteSynthesizer.getInstance(), 10));
+    /**
+     * Violin.
+     * Modelled with:
+     * - 10 harmonics
+     * - ADSR (a=0.1, d=0.2, s=0.7, r=0.3)
+     * - Vibrato (p=0.01, v=5)
+     */
 
-    VIOLON(new HarmonicsComplex());
-    GUITARE();
-    FLUTE();
+    VIOLIN(new VibratoSynthesizer(
+            0.01, 5,
+            new ADSRNoteSynthesizer(
+                    new HarmonicsComplex(new PureNoteSynthesizer(), 10),
+                    0.1, 0.2, 0.7, 0.3
+            )
+    )),
+
+    /**
+     * Guitar
+     * Modelled with:
+     * - 8 complex harmonics
+     * - h(i)=i, a(i,t)=1.5/i
+     * - ADSR (a=0.008, d=0.05, s=0.2, r=2.5)
+     * - Vibrato (p=0.02, v=3)
+     */
+    GUITAR(new VibratoSynthesizer(
+            0.02, 3,
+            new ADSRNoteSynthesizer(
+                    new HarmonicsComplex(
+                            new PureNoteSynthesizer(),
+                            8,
+                            i -> i,
+                            (i, t) -> 1.5 / i
+                    ),
+                    0.008, 0.05, 0.2, 2.5
+            )
+    )),
+
+    /**
+     * Piano
+     * Modelled with:
+     * - 10 complex harmonics
+     * - h(i)=i, a(i,t)=exp(-2*i*t)/i
+     * - ADSR (a=0.01, d=0.3, s=0.2, r=0.5)
+     */
+    PIANO(new ADSRNoteSynthesizer(
+            new HarmonicsComplex(
+                    new PureNoteSynthesizer(),
+                    10,
+                    i -> i,
+                    (i, t) -> Math.exp(-2 * i * t) / i
+            ),
+            0.01, 0.3, 0.2, 0.5
+    )),
+
+    /**
+     * Flute
+     * Modelled with:
+     * - 5 odd harmonics (h(i)=2*i−1)
+     * - a(i,t)=1/(3*i−1)
+     * - ADSR (a=0.09, d=0.0, s=1.0, r=0.3)
+     * - Noise (b=0.003)
+     * - Vibrato (p=0.01, v=5)
+     */
+    FLUTE(new VibratoSynthesizer(
+            0.01, 5,
+            new NoiseSynthesizer(
+                    0.003,
+                    new ADSRNoteSynthesizer(
+                            new HarmonicsComplex(
+                                    new PureNoteSynthesizer(),
+                                    5,
+                                    i -> 2 * i - 1,
+                                    (i, t) -> 1.0 / (3 * i - 1)
+                            ),
+                            0.09, 0.0, 1.0, 0.3
+                    )
+            )
+    )),
+
+    TAMTAM(new NoiseSynthesizer(
+            0.004,
+            new ADSRNoteSynthesizer(
+                    new HarmonicsComplex(
+                            new PureNoteSynthesizer(),
+                            18,
+                            i -> i*i + i%4,
+                            (i,t) ->Math.exp(-1.8*i*t)/Math.sqrt(i)
+                    ),
+                    0.05,0.2,0.5,5.5
+            )
+    )),
+
+    MARACAS( new NoiseSynthesizer(
+            0.002,
+            new ADSRNoteSynthesizer(
+                    new HarmonicsComplex(
+                            new PureNoteSynthesizer(),
+                            40,
+                            i -> i,
+                            (i,t) -> 1.0 / Math.sqrt(i) * Math.exp(-5 * t)
+                    ),
+                    0.002,0.2,0.0,0.4
+            )
+    )),
+
+
+
+
+    /**
+     * Organ
+     */
+    ORGAN(new HarmonicNoteSynthesizer(
+            PureNoteSynthesizer.getInstance(),
+            10
+    ));
+
     /**
      * The synthesiser associated with this instrument.
      */
     private final NoteSynthesizer synthesizer;
+
     /**
      * Constructor for the enumeration.
      *
@@ -40,8 +144,9 @@ public enum Instrument {
     Instrument(NoteSynthesizer synthesizer) {
         this.synthesizer = synthesizer;
     }
+
     /**
-     * Returns the synthesiser associated with the instrument.
+     * Returns the synthesiser associated with this instrument.
      *
      * @return The {@link NoteSynthesizer}.
      */

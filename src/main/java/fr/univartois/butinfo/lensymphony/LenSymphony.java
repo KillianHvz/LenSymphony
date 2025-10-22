@@ -26,6 +26,7 @@ package fr.univartois.butinfo.lensymphony;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
@@ -49,62 +50,69 @@ import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
 public final class LenSymphony {
 
     /**
-     * The note factory used to create notes.
+     * The note factory used to create {@link Note} instances.
      */
     private static AbstractNoteFactory noteFactory = SimpleNoteFactory.getInstance();
 
     /**
-     * Disables instantiation.
+     * Private constructor to prevent instantiation.
      */
     private LenSymphony() {
         throw new AssertionError("No LenSymphony instances for you!");
     }
 
     /**
-     * The main method of the application.
+     * The main entry point of the LenSymphony application.
      *
-     * @param args The command line arguments, which must contain exactly the path to the
-     *        MusicXML file to play.
+     * @param args The command-line arguments. The first argument must be the path
+     *             to the MusicXML file to play.
+     *             Example: {@code java LenSymphony src/main/resources/mystere-3.xml}
      *
-     * @throws Exception If any error occurs.
+     * @throws Exception If any parsing, synthesis, or playback error occurs.
      */
     public static void main(String[] args) throws Exception {
         if (args.length != 1) {
-            // The command line is invalid.
             throw new IllegalArgumentException("MusicXML file is required as single argument");
         }
 
-        // Creating the SAX parser.
+        // Parsing the MusicXML file
         SAXParserFactory factory = SAXParserFactory.newInstance();
         SAXParser saxParser = factory.newSAXParser();
-
-        // Parsing the MusicXML file.
         MusicXMLSaxParser handler = new MusicXMLSaxParser(noteFactory);
         saxParser.parse(new File(args[0]), handler);
 
-        Instrument instrument = Instrument.ORGAN;
+        // Building the musical score
         Score piece = new Score(handler.getTempo());
+        Map<String, List<Note>> parts = handler.getParts();
 
-        for (var notes : handler.getParts().values()) {
+        // List of synthesizers (one per voice)
+        List<MusicSynthesizer> voices = new ArrayList<>();
+
+        // Array of available instruments
+        Instrument[] instruments = Instrument.values();
+        int index = 0;
+
+        for (var notes : parts.values()) {
+            // Assign a different instrument to each voice
+            Instrument instrument = instruments[index % instruments.length];
+            index++;
+
             Staff staff = new Staff(instrument);
             notes.forEach(staff::addNote);
             piece.addStaff(staff);
-        }
 
-        List<MusicSynthesizer> voices = new ArrayList<>();
-
-        for (Staff staff : piece) {
+            // Create a simple synthesizer for this voice
             SimpleMusicSynthesizer sms = new SimpleMusicSynthesizer(
                     piece.getTempo(),
                     staff,
-                    staff.getInstrument().getSynthesizer());
+                    instrument.getSynthesizer()
+            );
             voices.add(sms);
         }
 
         CompositeMusicSynthesizer music = new CompositeMusicSynthesizer(voices);
+
         music.synthesize();
         music.play();
     }
-
-
 }

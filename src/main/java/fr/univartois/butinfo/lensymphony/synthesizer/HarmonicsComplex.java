@@ -8,31 +8,23 @@ import java.util.function.IntUnaryOperator;
 /**
  * Note synthesiser decorator that allows complex harmonics to be added
  * to a sound already synthesised by another basic synthesiser.
- * <p>
  * Each harmonic is calculated according to an index function {@code hFunction}
  * that defines the order of the harmonics (e.g., skipping certain harmonics),
  * and an amplitude function {@code aFunction} that can vary
  * the amplitude of each harmonic over time.
- * </p>
- * <p>
  * The generic formula used is:
- * <pre>
  * s(t) = (V / n) * Σ[i=1..n] a(i, t) * sin(2π * h(i) * f * t)
- * </pre>
  * where:
- * <ul>
- *   <li>V: volume</li>
- *   <li>n: number of harmonics</li>
- *   <li>a(i, t): amplitude of harmonic i at time t</li>
- *   <li>h(i): index of harmonic i</li>
- *   <li>f: fundamental frequency</li>
- * </ul>
- * </p>
+ * V: volume
+ * n: number of harmonics
+ * a(i, t): amplitude of harmonic i at time t
+ * h(i): index of harmonic i
+ * f: fundamental frequency
  * @author Lebas Enzo
  * @version 0.1.0
  */
 public class HarmonicsComplex extends AbstractNoteSynthesizer {
-    private final NoteSynthesizer baseSynthesizer;
+    private final int harmonicsCount;
 
     private final IntUnaryOperator hFunction;
     private final BiFunction<Integer, Double, Double> aFunction;
@@ -40,12 +32,12 @@ public class HarmonicsComplex extends AbstractNoteSynthesizer {
     /**
      * Creates a new HarmonicNoteSynthesizer that decorates another synthesizer.
      *
-     * @param baseSynthesizer The base synthesizer to decorate.
+     * @param baseSynth The base synthesizer to decorate.
      * @param harmonicsCount  The number of harmonics to add.
      */
-    public HarmonicsComplex(NoteSynthesizer baseSynthesizer, int harmonicsCount, IntUnaryOperator hFunction, BiFunction<Integer, Double, Double> aFunction) {
-        super(harmonicsCount);
-        this.baseSynthesizer = baseSynthesizer;
+    public HarmonicsComplex(NoteSynthesizer baseSynth, int harmonicsCount, IntUnaryOperator hFunction, BiFunction<Integer, Double, Double> aFunction) {
+        super(baseSynth);
+        this.harmonicsCount = harmonicsCount;
         this.hFunction = hFunction;
         this.aFunction = aFunction;
 
@@ -55,12 +47,12 @@ public class HarmonicsComplex extends AbstractNoteSynthesizer {
      * h(i) = i (consecutive harmonics),
      * a(i, t) = 1 / √i (decreasing amplitudes).
      *
-     * @param baseSynthesizer The base synthesiser to be decorated.
+     * @param baseSynth The base synthesiser to be decorated.
      * @param harmonicsCount  The number of harmonics to add.
      */
-    public HarmonicsComplex(NoteSynthesizer baseSynthesizer, int harmonicsCount) {
+    public HarmonicsComplex(NoteSynthesizer baseSynth, int harmonicsCount) {
         this(
-                baseSynthesizer,
+                baseSynth,
                 harmonicsCount,
                 i -> i,
                 (i, t) -> 1.0 / Math.sqrt(i)
@@ -77,7 +69,7 @@ public class HarmonicsComplex extends AbstractNoteSynthesizer {
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         //call the basic synthesiser
-        double[] si = baseSynthesizer.synthesize(note, tempo, volume);
+        double[] si = super.synthesize(note, tempo, volume);
         //we directly return this basic signal
         if (this.harmonicsCount == 1) {
             return si;

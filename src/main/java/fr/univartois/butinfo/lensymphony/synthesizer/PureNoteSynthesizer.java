@@ -18,7 +18,7 @@ public class PureNoteSynthesizer implements NoteSynthesizer {
      * Private constructor to prevent external instantiation.
      * Use {@link #getInstance()} to obtain the synthesizer instance.
      */
-    private PureNoteSynthesizer() {}
+    public PureNoteSynthesizer() {}
 
     /**
      * Returns the unique instance of the PureNoteSynthesizer.
