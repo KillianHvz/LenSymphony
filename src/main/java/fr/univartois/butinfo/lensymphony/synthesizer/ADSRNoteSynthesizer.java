@@ -8,11 +8,9 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * It computes the envelope directly in the sample domain to avoid unit mismatches.
  *
  * @author Killian
- * @version 1.3
+ * @version 0.1.0
  */
 public class ADSRNoteSynthesizer extends AbstractNoteSynthesizer {
-
-    private final NoteSynthesizer baseSynth;
 
     private final double attack;   // proportion of note duration [0..1]
     private final double decay;    // proportion of note duration [0..1]
@@ -24,8 +22,7 @@ public class ADSRNoteSynthesizer extends AbstractNoteSynthesizer {
                                double decay,
                                double sustain,
                                double release) {
-        super(0); // ADSR does not add harmonics
-        this.baseSynth  = baseSynth;
+        super(baseSynth); // ADSR does not add harmonics
         this.attack     = attack;
         this.decay      = decay;
         this.sustain    = sustain;
@@ -35,7 +32,7 @@ public class ADSRNoteSynthesizer extends AbstractNoteSynthesizer {
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         // Get base signal (fixed length)
-        double[] samples = baseSynth.synthesize(note, tempo, volume);
+        double[] samples = super.synthesize(note, tempo, volume);
         int total = samples.length;
 
         if (total == 0) {
