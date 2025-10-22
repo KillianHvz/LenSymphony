@@ -10,7 +10,9 @@ synthesize the sound of a complete musical piece using virtual instruments.
 This library is composed of the following classes:
 
 ```plantuml
+@startuml
 hide empty members
+skinparam classAttributeIconSize 0
 
 ' -------------------- '
 ' Note representations '
@@ -87,9 +89,9 @@ AbstractNoteFactory --> Note : << creates >>
 class RestNote implements Note {
     - value : NoteValue
 
-    + RestNote(value: NoteValue)
+    + RestNote(value : NoteValue)
     + getFrequency() : double
-    + getDuration(tempo: int): int
+    + getDuration(tempo : int): int
 }
 
 RestNote ..|> Note
@@ -99,11 +101,11 @@ class MusicalNote implements Note {
     - pitch : NotePitch
     - value : NoteValue
 
-    + MusicalNote(pitch: NotePitch, value: NoteValue)
+    + MusicalNote(pitch : NotePitch, value : NoteValue)
     + getPitch() : NotePitch
     + getValue() : NoteValue
     + getFrequency() : double
-    + getDuration(tempo: int) : int
+    + getDuration(tempo : int) : int
     + toString() : String
 }
 
@@ -116,19 +118,19 @@ class SimpleNoteFactory implements AbstractNoteFactory {
 
     - SimpleNoteFactory()
     + {static} getInstance : SimpleNoteFactory
-    + createNote(pitch: NotePitch, value: NoteValue) : Note
-    + createRest(value: NoteValue) : Note
-    + createDottedNote(note: Note): Note
+    + createNote(pitch : NotePitch, value : NoteValue) : Note
+    + createRest(value : NoteValue) : Note
+    + createDottedNote(note : Note): Note
     + createFermataOn(note : Note): Note
     + createTiedNotes(notes : List<Note>): Note
-
 }
-noteFactory ..|> AbstractNoteFactory
-noteFactory --> Note : crée
-noteFactory --> NotePitch : utilise
-noteFactory --> NoteValue : utilise
-noteFactory --> MusicalNote : crée
-noteFactory --> RestNote : crée
+
+SimpleNoteFactory ..|> AbstractNoteFactory
+SimpleNoteFactory --> Note : crée
+SimpleNoteFactory --> NotePitch : utilise
+SimpleNoteFactory --> NoteValue : utilise
+SimpleNoteFactory --> MusicalNote : crée
+SimpleNoteFactory --> RestNote : crée
 
 class TiedNote implements Note {
     - notes : List<Note>
@@ -136,8 +138,8 @@ class TiedNote implements Note {
     + TiedNote(List<Note> notes)
     + getFrequency() : double
     + getDuration(int tempo) : int
-
 }
+
 TiedNote ..|> Note
 
 class Staff {
@@ -158,6 +160,7 @@ enum Instrument {
     - synthesizer : NoteSynthesizer
 
     + PIANO
+    + ORGAN
     + Instrument(synthesizer : NoteSynthesizer)
     + getSynthesizer() : NoteSynthesizer
 }
@@ -173,6 +176,16 @@ class Fermata implements Note {
 }
 Fermata ..|> Note
 
+' NEW: Dotted Note Decorator '
+class DottedNote implements Note {
+    - decoratedNote : Note
+
+    + DottedNote(decoratedNote : Note)
+    + getFrequency() : double
+    + getDuration(tempo : int) : int
+}
+DottedNote ..|> Note
+DottedNote --> Note : << decorates >>
 
 ' ------- '
 ' Parsing '
@@ -195,6 +208,40 @@ interface NoteSynthesizer {
     + {static} SAMPLE_RATE: int
     + {abstract} synthesize(note: Note, tempo: int, volume: double): double[]
 }
+
+abstract class AbstractNoteSynthesizer implements NoteSynthesizer {
+    # harmonicsCount: int
+}
+
+class PureNoteSynthesizer implements NoteSynthesizer {
+    - {static} instance : PureNoteSynthesizer
+    
+    - PureNoteSynthesizer()
+    + {static} getInstance() : PureNoteSynthesizer
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+PureNoteSynthesizer --> NoteSynthesizer : use
+
+' NEW: Harmonic Decorator '
+class HarmonicNoteSynthesizer extends AbstractNoteSynthesizer {
+    - baseSynthesizer : NoteSynthesizer
+    + HarmonicNoteSynthesizer(baseSynthesizer : NoteSynthesizer, harmonicsCount : int)
+    + synthesize(note : Note, tempo : int, volume : double) : double[]
+}
+HarmonicNoteSynthesizer --> NoteSynthesizer : << decorates >>
+
+' NEW: ADSR Decorator '
+class ADSRNoteSynthesizer extends AbstractNoteSynthesizer {
+    - baseSynth : NoteSynthesizer
+    - attack : double
+    - decay : double
+    - sustain : double
+    - release : double
+    + ADSRNoteSynthesizer(baseSynth : NoteSynthesizer, attack : double, decay : double, sustain : double, release : double)
+    + synthesize(note : Note, tempo : int, volume : double) : double[]
+}
+ADSRNoteSynthesizer --> NoteSynthesizer : << decorates >>
 
 interface MusicSynthesizer {
     + {abstract} synthesize(): void
@@ -219,16 +266,6 @@ class SimpleMusicSynthesizer implements MusicSynthesizer {
 SimpleMusicSynthesizer o-- "*" Note
 SimpleMusicSynthesizer o-- "1" NoteSynthesizer
 
-class PureNoteSynthesizer implements NoteSynthesizer {
-    - {static} instance : PureNoteSynthesizer
-    
-    - PureNoteSynthesizer()
-    + {static} getInstance() : PureNoteSynthesizer
-    + synthesize(note: Note, tempo: int, volume: double): double[]
-}
-
-PureNoteSynthesizer --> NoteSynthesizer : use
-
 class CompositeMusicSynthesizer implements MusicSynthesizer {
     - synthesizers : List<MusicSynthesizer>
     - mixedSamples : double[]
@@ -245,25 +282,19 @@ CompositeMusicSynthesizer ..|> MusicSynthesizer
 ' Main classes '
 ' ------------ '
 
-class Example {
-    - {static} noteFactory: AbstractNoteFactory
-    - {static} noteSynthesizer: NoteSynthesizer
-    + {static} main(args: String[]): void
-}
-
 class LenSymphony {
     - {static} noteFactory: AbstractNoteFactory
-    - {static} noteSynthesizer: NoteSynthesizer
     + {static} main(args: String[]): void
 }
 
-
-Example --> AbstractNoteFactory : << uses >>
-Example --> MusicXMLSaxParser : << uses >>
-Example --> NoteSynthesizer : << uses >>
 LenSymphony --> AbstractNoteFactory : << uses >>
 LenSymphony --> MusicXMLSaxParser : << uses >>
-LenSymphony --> NoteSynthesizer : << uses >>
+LenSymphony --> MusicSynthesizer : << uses >>
+LenSymphony --> Score : << uses >>
+LenSymphony --> Staff : << uses >>
+
+@enduml
+
 ```
 
 ## Feature list
