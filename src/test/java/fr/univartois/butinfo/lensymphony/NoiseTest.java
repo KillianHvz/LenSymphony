@@ -27,7 +27,7 @@ class NoiseTest {
             return samples;
         };
     }
-    
+
     @Test
     void testConstructorValid() {
         NoiseSynthesizer synth = new NoiseSynthesizer(0.5, mockSynthesizer);
