@@ -9,10 +9,10 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * @author Killian Havez
  * @version 0.1.0
  */
-public class HarmonicNoteSynthesizer implements NoteSynthesizer {
+public class HarmonicNoteSynthesizer extends AbstractNoteSynthesizer {
 
     private final NoteSynthesizer baseSynthesizer;
-    private final int harmonicsCount;
+
 
     /**
      * Creates a new HarmonicNoteSynthesizer that decorates another synthesizer.
@@ -21,24 +21,25 @@ public class HarmonicNoteSynthesizer implements NoteSynthesizer {
      * @param harmonicsCount  The number of harmonics to add.
      */
     public HarmonicNoteSynthesizer(NoteSynthesizer baseSynthesizer, int harmonicsCount) {
+        super(harmonicsCount);
         this.baseSynthesizer = baseSynthesizer;
-        this.harmonicsCount = harmonicsCount;
+
     }
 
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        // On récupère le signal de base et on le modifie directement
-        double[] samples = baseSynthesizer.synthesize(note, tempo, volume);
+// We retrieve the basic signal and modify it directly.
+    double[] samples = baseSynthesizer.synthesize(note, tempo, volume);
 
         double frequency = note.getFrequency();
         double duration = note.getDuration(tempo);
         int numberOfSamples = samples.length; //  on n’utilise plus un second tableau
 
-        // On enrichit le signal avec les harmoniques
+        // We enrich the signal with harmonics.
         for (int i = 0; i < numberOfSamples; i++) {
             double t = i / (double) SAMPLE_RATE;
 
-            // Ajoute les harmoniques à la valeur existante
+            // Adds harmonics to the existing value
             for (int h = 2; h <= harmonicsCount; h++) {
                 samples[i] += (volume / harmonicsCount)
                         * Math.sin(2 * Math.PI * h * frequency * t) / Math.sqrt(h);
