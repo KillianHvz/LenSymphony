@@ -15,7 +15,7 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * <p>This class follows the decorator pattern, allowing vibrato to be added to any
  * existing NoteSynthesizer implementation without modifying the original synthesizer.</p>
  *
- * @author Your Name
+ * @author Léo Monsterleet
  * @version 1.0
  */
 public class VibratoSynthesizer extends AbstractNoteSynthesizer {
