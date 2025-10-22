@@ -1,10 +1,13 @@
-package fr.univartois.butinfo.lensymphony.synthesizer;
+package fr.univartois.butinfo.lensymphony;
 
 import fr.univartois.butinfo.lensymphony.notes.MusicalNote;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 import fr.univartois.butinfo.lensymphony.notes.NotePitch;
 import fr.univartois.butinfo.lensymphony.notes.NoteValue;
 import fr.univartois.butinfo.lensymphony.notes.PitchClass;
+import fr.univartois.butinfo.lensymphony.synthesizer.HarmonicNoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.NoteSynthesizer;
+import fr.univartois.butinfo.lensymphony.synthesizer.PureNoteSynthesizer;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
