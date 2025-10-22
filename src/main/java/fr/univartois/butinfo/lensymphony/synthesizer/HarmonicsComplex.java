@@ -77,27 +77,27 @@ public class HarmonicsComplex extends AbstractNoteSynthesizer {
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
         //call the basic synthesiser
-        double[] signal = baseSynthesizer.synthesize(note, tempo, volume);
+        double[] si = baseSynthesizer.synthesize(note, tempo, volume);
         //we directly return this basic signal
         if (this.harmonicsCount == 1) {
-            return signal;
+            return si;
         }
         // the note is a rest
         if (note.getFrequency() == 0) {
-            return signal;
+            return si;
         } else {
-            for (int i = 0; i < signal.length; i++) {
+            for (int i = 0; i < si.length; i++) {
                 double time = (double) i / NoteSynthesizer.SAMPLE_RATE;
-                double sample = 0.0;
+                double sample = si[i];
 
-                for (int hIndex = 1; hIndex <= harmonicsCount; hIndex++) {
+                for (int hIndex = 2; hIndex <= harmonicsCount; hIndex++) {
                     int harmonic = hFunction.applyAsInt(hIndex);
                     double amplitude = aFunction.apply(hIndex, time);
                     sample += amplitude * Math.sin(2 * Math.PI * harmonic * note.getFrequency() * time);
                 }
-                signal[i] = (volume / harmonicsCount) * sample;
+                si[i] = (volume / harmonicsCount) * sample;
             }
-            return signal;
+            return si;
         }
     }
 }
