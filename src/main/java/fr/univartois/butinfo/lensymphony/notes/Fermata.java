@@ -1,5 +1,13 @@
 package fr.univartois.butinfo.lensymphony.notes;
-
+/**
+ * Représente une note prolongée par une fermata.
+ * <p>
+ * Une fermata prolonge la durée de la note originale d'environ 70%,
+ * sans modifier sa fréquence.
+ * </p>
+ *  * @author Lebas Enzo
+ *  * @version 0.1.0
+ */
 public class Fermata implements Note{
     /**
      * The original note to which the fermata is applied.
