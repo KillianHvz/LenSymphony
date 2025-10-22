@@ -9,10 +9,10 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * @author Killian Havez
  * @version 0.1.0
  */
-public class HarmonicNoteSynthesizer implements NoteSynthesizer {
+public class HarmonicNoteSynthesizer extends AbstractNoteSynthesizer {
 
     private final NoteSynthesizer baseSynthesizer;
-    private final int harmonicsCount;
+
 
     /**
      * Creates a new HarmonicNoteSynthesizer that decorates another synthesizer.
@@ -21,8 +21,9 @@ public class HarmonicNoteSynthesizer implements NoteSynthesizer {
      * @param harmonicsCount  The number of harmonics to add.
      */
     public HarmonicNoteSynthesizer(NoteSynthesizer baseSynthesizer, int harmonicsCount) {
+        super(harmonicsCount);
         this.baseSynthesizer = baseSynthesizer;
-        this.harmonicsCount = harmonicsCount;
+
     }
 
     @Override
