@@ -301,7 +301,7 @@ NoiseSynthesizer --> AbstractNoteSynthesizer
 
 CompositeMusicSynthesizer ..|> MusicSynthesizer
 
-HarmonicNoteSynthesizer extends AbstractNoteFactory {
+class HarmonicNoteSynthesizer extends AbstractNoteFactory {
     - harmonicsCount : int
     - hFunction : IntUnaryOperator
     - aFunction : BiFunction<int,double,double>
