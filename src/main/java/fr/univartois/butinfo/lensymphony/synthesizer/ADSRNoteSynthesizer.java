@@ -3,102 +3,92 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
 /**
- * The ADSRNoteSynthesizer class applies an amplitude envelope (Attack, Decay,
- * Sustain, Release) to another {@link NoteSynthesizer}.
- *
- * This decorator makes the sound more realistic by controlling its volume evolution
- * over time.
+ * The {@code ADSRNoteSynthesizer} class applies an amplitude envelope
+ * (Attack, Decay, Sustain, Release) to another {@link NoteSynthesizer}.
+ * It computes the envelope directly in the sample domain to avoid unit mismatches.
  *
  * @author Killian
- * @version 1.0
+ * @version 1.3
  */
-public class ADSRNoteSynthesizer implements NoteSynthesizer {
+public class ADSRNoteSynthesizer extends AbstractNoteSynthesizer {
 
-    /**
-     * The base synthesizer being decorated.
-     */
     private final NoteSynthesizer baseSynth;
 
-    /**
-     * Attack duration (as a proportion of the note duration, between 0 and 1).
-     */
-    private final double attack;
+    private final double attack;   // proportion of note duration [0..1]
+    private final double decay;    // proportion of note duration [0..1]
+    private final double sustain;  // level [0..1]
+    private final double release;  // proportion of note duration [0..1]
 
-    /**
-     * Decay duration (as a proportion of the note duration, between 0 and 1).
-     */
-    private final double decay;
-
-    /**
-     * Sustain level (value between 0 and 1).
-     */
-    private final double sustain;
-
-    /**
-     * Release duration (as a proportion of the note duration, between 0 and 1).
-     */
-    private final double release;
-
-    /**
-     * Creates a new ADSR decorator for a given synthesizer.
-     *
-     * @param baseSynth The synthesizer to decorate.
-     * @param attack Attack phase duration (as a proportion of the note).
-     * @param decay Decay phase duration (as a proportion of the note).
-     * @param sustain Sustain level (0–1).
-     * @param release Release phase duration (as a proportion of the note).
-     */
     public ADSRNoteSynthesizer(NoteSynthesizer baseSynth,
                                double attack,
                                double decay,
                                double sustain,
                                double release) {
-        this.baseSynth = baseSynth;
-        this.attack = attack;
-        this.decay = decay;
-        this.sustain = sustain;
-        this.release = release;
+        super(0); // ADSR does not add harmonics
+        this.baseSynth  = baseSynth;
+        this.attack     = attack;
+        this.decay      = decay;
+        this.sustain    = sustain;
+        this.release    = release;
     }
 
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        // Generate base samples
+        // Get base signal (fixed length)
         double[] samples = baseSynth.synthesize(note, tempo, volume);
-        double duration = note.getDuration(tempo);
-        int totalSamples = samples.length;
+        int total = samples.length;
 
-        // Convert proportions to absolute times (in seconds)
-        double attackTime = attack * duration;
-        double decayTime = decay * duration;
-        double releaseTime = release * duration;
-        double sustainStart = attackTime + decayTime;
-        double releaseStart = duration - releaseTime;
+        if (total == 0) {
+            return samples;
+        }
 
-        // Apply the ADSR envelope
-        for (int i = 0; i < totalSamples; i++) {
-            double t = (double) i / SAMPLE_RATE;
+        // Convert ADSR proportions into SAMPLE COUNTS (no seconds/ms confusion)
+        int attackN  = (int)Math.round(attack  * total);
+        int decayN   = (int)Math.round(decay   * total);
+        int releaseN = (int)Math.round(release * total);
+
+        // Ensure ranges are consistent
+        if (attackN < 0)  attackN = 0;
+        if (decayN  < 0)  decayN  = 0;
+        if (releaseN < 0) releaseN = 0;
+
+        int sustainStart = Math.min(attackN + decayN, total);
+        int releaseStart = Math.max(total - releaseN, sustainStart);
+
+        for (int i = 0; i < total; i++) {
             double gain;
 
-            if (t < attackTime) {
-                // Attack phase: rises from 0 to 1
-                gain = t / attackTime;
-            } else if (t < sustainStart) {
-                // Decay phase: decreases from 1 to sustain
-                double dt = (t - attackTime) / decayTime;
-                gain = 1 - dt * (1 - sustain);
-            } else if (t < releaseStart) {
-                // Sustain phase: constant level
+            if (attackN > 0 && i < attackN) {
+                // Attack: 0 → 1
+                gain = (double)i / attackN;
+
+            } else if (decayN > 0 && i < sustainStart) {
+                // Decay: 1 → sustain
+                double dt = (double)(i - attackN) / decayN;
+                gain = 1.0 - dt * (1.0 - sustain);
+
+            } else if (i < releaseStart) {
+                // Sustain: constant
                 gain = sustain;
+
+            } else if (releaseN > 0) {
+                // Release: sustain → 0
+                double rt = (double)(i - releaseStart) / releaseN;
+                if (rt > 1.0) rt = 1.0;
+                gain = sustain * (1.0 - rt);
+
             } else {
-                // Release phase: fades to 0
-                double rt = (t - releaseStart) / releaseTime;
-                gain = sustain * (1 - rt);
+                // No release time: hold sustain
+                gain = sustain;
             }
 
-            // Apply the gain to the current sample
+            // Clamp for safety
+            if (gain < 0) gain = 0;
+            else if (gain > 1) gain = 1;
+
             samples[i] *= gain;
         }
 
-        return samples;
+        return samples; // same array, same length
     }
 }
