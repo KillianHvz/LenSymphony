@@ -276,6 +276,27 @@ class CompositeMusicSynthesizer implements MusicSynthesizer {
     + getSynthesizerCount() : int
 }
 
+class NoiseSynthesizer extends AbstractNoteSynthesizer {
+    - intensity : double
+    - noteSynthesizer : NoteSynthesizer
+    - random : Random
+
+    + NoiseSynthesizer(intensity : double , noteSynthesizer NoteSynthesizer)
+    + synthesize(note : Note, tempo : int, volume : double)
+}
+
+class VibratoSynthesizer extends AbstractNoteSynthesizer {
+    - depth : double
+    - speed : double
+    - noteSynthesizer : NoteSynthesizer
+
+    + VibratoSynthesizer(depth : double, speed : double, noteSynthesizer : NoteSynthesizer)
+    + synthesize(note : Note, tempo : int, volume : double)
+}
+
+VibratoSynthesizer --> AbstractNoteSynthesizer
+NoiseSynthesizer --> AbstractNoteSynthesizer
+
 CompositeMusicSynthesizer ..|> MusicSynthesizer
 
 ' ------------ '
