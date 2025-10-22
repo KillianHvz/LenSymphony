@@ -9,27 +9,27 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests unitaires pour la classe VibratoSynthesizer.
+ * Unit tests for the VibratoSynthesizer class.
  */
-class VibratoSynthesizerTest {
+class VibratoTest {
 
     private NoteSynthesizer mockSynthesizer;
     private Note note;
 
     @BeforeEach
     void setUp() {
-        // Mock simple : renvoie un tableau de 100 échantillons croissants
+        // Simple mock synthesizer that returns predictable values
         mockSynthesizer = (n, tempo, volume) -> {
             double[] samples = new double[100];
             for (int i = 0; i < samples.length; i++) {
-                samples[i] = i * 0.01; // valeurs simples et prévisibles
+                samples[i] = i * 0.01; // predictable values for testing
             }
             return samples;
         };
     }
 
     // ---------------------------------------------------
-    // TESTS DU CONSTRUCTEUR
+    // CONSTRUCTOR TESTS
     // ---------------------------------------------------
 
     @Test
@@ -56,43 +56,37 @@ class VibratoSynthesizerTest {
                 new VibratoSynthesizer(0.5, 5.0, null));
     }
 
-    // ---------------------------------------------------
-    // TESTS DE LA MÉTHODE SYNTHESIZE
-    // ---------------------------------------------------
-
     @Test
-    void testSynthesizeSameLength() {
+    void testSynthesizeReturnsArrayOfSameLength() {
         VibratoSynthesizer synth = new VibratoSynthesizer(0.5, 5.0, mockSynthesizer);
         double[] result = synth.synthesize(note, 120, 1.0);
         assertEquals(100, result.length);
     }
 
     @Test
-    void testSynthesizeAddsVibratoEffect() {
+    void testSynthesizeAppliesVibratoEffect() {
         VibratoSynthesizer synth = new VibratoSynthesizer(0.5, 5.0, mockSynthesizer);
         double[] original = mockSynthesizer.synthesize(note, 120, 1.0);
         double[] result = synth.synthesize(note, 120, 1.0);
 
-        // Au moins une valeur doit différer à cause du vibrato
-        boolean differentFound = false;
+        boolean differenceFound = false;
         for (int i = 0; i < original.length; i++) {
             if (original[i] != result[i]) {
-                differentFound = true;
+                differenceFound = true;
                 break;
             }
         }
-        assertTrue(differentFound, "Le vibrato doit modifier au moins un échantillon");
+        assertTrue(differenceFound, "The vibrato effect should modify at least one sample");
     }
 
     @Test
-    void testSynthesizeValuesWithinExpectedRange() {
+    void testSynthesizeValuesRemainReasonable() {
         VibratoSynthesizer synth = new VibratoSynthesizer(0.5, 5.0, mockSynthesizer);
         double[] result = synth.synthesize(note, 120, 1.0);
 
         for (double sample : result) {
-            // On vérifie qu’il n’y a pas de valeurs extrêmes anormales
             assertTrue(sample < 2 && sample > -1,
-                    "Les valeurs du vibrato doivent rester dans une plage raisonnable");
+                    "Sample values should remain within a reasonable range");
         }
     }
 }
