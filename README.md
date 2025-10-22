@@ -164,6 +164,15 @@ enum Instrument {
 
 Instrument --> NoteSynthesizer
 
+class Fermata implements Note {
+    - note : Note
+
+    + Fermata(note : Note)
+    + getFrequency() : double
+    + getDuration() : int
+}
+Fermata ..|> Note
+
 
 ' ------- '
 ' Parsing '
@@ -220,6 +229,18 @@ class PureNoteSynthesizer implements NoteSynthesizer {
 
 PureNoteSynthesizer --> NoteSynthesizer : use
 
+class CompositeMusicSynthesizer implements MusicSynthesizer {
+    - synthesizers : List<MusicSynthesizer>
+    - mixedSamples : double[]
+
+    + CompositeMusicSynthesizer(synthesizers : List<MusicSynthesizer>)
+    + synthesize() : void
+    + getSamples() : double[]
+    + getSynthesizerCount() : int
+}
+
+CompositeMusicSynthesizer ..|> MusicSynthesizer
+
 ' ------------ '
 ' Main classes '
 ' ------------ '
@@ -254,14 +275,14 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | -Representation of a musical note                       |                             |     Killian      |
 | -Representation of a silence                            |                             |     Enzo      |
 | Representation of a point on a note                    |                             |        Killian   |
-| Representation of a tie between notes                  |                             |      Léo     |
-| Representation of a staff                              |                             |      Enzo     |
+| Representation of a tie between notes                  |                 Singleton            |      Léo     |
+| Representation of a staff                              |                    Iterator         |      Enzo     |
 | Traversal of notes/silences in a staff                 |                             |           |
-| Representation of a musical piece                      |                             |           |
+| Representation of a musical piece                      |                      Iterator       |     Killian      |
 | -Creation of musical elements (notes, silences)         |                             |     Killian, Enzo     |
 | -Generation of the "pure" sound for a note              |                             |     Léo      |
-| Addition of harmonics to the sound of a note           |                             |           |
-| Application of an ADSR envelope to the sound of a note |                             |           |
+| Addition of harmonics to the sound of a note           |                             |     Enzo      |
+| Application of an ADSR envelope to the sound of a note |                             |     Killian     |
 | Application of a vibrato to the sound of a note        |                             |           |
 | Addition of random noise to the sound of a note        |                             |           |
 | Synthesis of the bass drum sound                       |                             |           |
