@@ -187,6 +187,8 @@ class DottedNote implements Note {
 DottedNote ..|> Note
 DottedNote --> Note : << decorates >>
 
+
+
 ' ------- '
 ' Parsing '
 ' ------- '
@@ -223,7 +225,7 @@ class PureNoteSynthesizer implements NoteSynthesizer {
 
 PureNoteSynthesizer --> NoteSynthesizer : use
 
-' NEW: Harmonic Decorator '
+
 class HarmonicNoteSynthesizer extends AbstractNoteSynthesizer {
     - baseSynthesizer : NoteSynthesizer
     + HarmonicNoteSynthesizer(baseSynthesizer : NoteSynthesizer, harmonicsCount : int)
@@ -231,7 +233,7 @@ class HarmonicNoteSynthesizer extends AbstractNoteSynthesizer {
 }
 HarmonicNoteSynthesizer --> NoteSynthesizer : << decorates >>
 
-' NEW: ADSR Decorator '
+
 class ADSRNoteSynthesizer extends AbstractNoteSynthesizer {
     - baseSynth : NoteSynthesizer
     - attack : double
@@ -298,6 +300,20 @@ VibratoSynthesizer --> AbstractNoteSynthesizer
 NoiseSynthesizer --> AbstractNoteSynthesizer
 
 CompositeMusicSynthesizer ..|> MusicSynthesizer
+
+HarmonicNoteSynthesizer extends AbstractNoteFactory {
+    - harmonicsCount : int
+    - hFunction : IntUnaryOperator
+    - aFunction : BiFunction<int,double,double>
+
+    + HarmonicsComplex(baseSynth : NoteSynthesizer, harmonicsCount : int, hFunction : IntUnaryOperator, aFunction : BiFunction<int,double,double>)
+    + HarmonicsComplex(baseSynth : NoteSynthesizer, harmonicsCount : int)
+    + synthesize(note : Note, tempo: int, volume : double)
+
+}
+
+HarmonicsComplex --> AbstractNoteFactory
+
 
 ' ------------ '
 ' Main classes '
