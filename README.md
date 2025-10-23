@@ -334,6 +334,14 @@ class CymbaleSynthesizer implements NoteSynthesizer {
 
 CymbaleSynthesizer ..|> NoteSynthesizer
 
+class SnareDrumSynthesizer implements NoteSynthesizer {
+    - attackTime : double
+    - random : Random
+
+    + SnareDrumSynthesizer()
+    + calculateEnvelope(t : double)
+    + synthesize(note : Note, tempo: int, volume : double) : double[]
+}
 
 ' ------------ '
 ' Main classes '
