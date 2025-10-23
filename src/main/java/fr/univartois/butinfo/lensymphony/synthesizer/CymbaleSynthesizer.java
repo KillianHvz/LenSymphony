@@ -58,7 +58,7 @@ public class CymbaleSynthesizer implements NoteSynthesizer {
      * @param t The elapsed time since the beginning of the note, in seconds.
      * @return The amplitude value of the envelope at that time.
      */
-    private double calculateEnvelope(double t) {
+    public double calculateEnvelope(double t) {
         if (t < attackTime) {
             return t / attackTime;
         } else {
