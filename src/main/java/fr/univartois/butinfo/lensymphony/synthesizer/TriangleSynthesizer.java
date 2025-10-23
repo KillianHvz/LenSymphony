@@ -5,6 +5,8 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * Synthesizer for the Triangle instrument.
  * Produces a set of very high, inharmonic frequencies,
  * with exponential decay.
+ * @author Lebas Enzo
+ * @version 0.1.0
  */
 public class TriangleSynthesizer implements NoteSynthesizer {
     /**
@@ -40,11 +42,11 @@ public class TriangleSynthesizer implements NoteSynthesizer {
         if (note.getFrequency() == 0) {
             return new double[0];
         }
-        int durationS = (int) (note.getDuration(tempo) * SAMPLE_RATE / 1000.0);
-        double si[] = new double[durationS];
+        int numberS = (int) (note.getDuration(tempo) * SAMPLE_RATE / 1000.0);
+        double[] si = new double[numberS];
         int n = 7;
 
-        for (int i = 0; i < durationS; i++) {
+        for (int i = 0; i < numberS; i++) {
             double t = i / (double) SAMPLE_RATE;
             double f = 0.0;
             for (int k = 1; k <= n; k++) {
