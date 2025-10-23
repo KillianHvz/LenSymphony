@@ -2,32 +2,44 @@ package fr.univartois.butinfo.lensymphony.synthesizer;
 
 import fr.univartois.butinfo.lensymphony.notes.Note;
 
-
+/**
+ * The {@code AbstractNoteSynthesizer} class provides a common base
+ * for all note synthesizers that generate sound signals.
+ *
+ * It defines shared attributes (such as the number of harmonics)
+ * and enforces a common interface for subclasses to implement
+ * their own sound synthesis logic.
+ *
+ * @author Killian
+ * @version 1.0
+ */
 public abstract class AbstractNoteSynthesizer implements NoteSynthesizer {
 
     /**
-     * Nombre d'harmoniques à ajouter au signal de base.
+     * Number of harmonics to add to the base signal.
      */
-    protected final int harmonicsCount;
+    protected final NoteSynthesizer baseSynth;
 
     /**
-     * Constructeur de la classe abstraite {@code AbstractNoteSynthesizer}.
+     * Constructs an {@code AbstractNoteSynthesizer}.
      *
-     * @param harmonicsCount Le nombre d'harmoniques à utiliser.
+     * @param baseSynth The number of harmonics to use.
      */
-    protected AbstractNoteSynthesizer(int harmonicsCount) {
-        this.harmonicsCount = harmonicsCount;
+    protected AbstractNoteSynthesizer(NoteSynthesizer baseSynth) {
+        this.baseSynth = baseSynth;
     }
 
     /**
-     * Méthode abstraite que les sous-classes doivent implémenter pour
-     * générer le signal audio correspondant à une note.
+     * Abstract method that subclasses must implement to generate
+     * the audio signal corresponding to a note.
      *
-     * @param note   La note à synthétiser.
-     * @param tempo  Le tempo en battements par minute (BPM).
-     * @param volume Le volume (compris entre 0.0 et 1.0).
-     * @return Un tableau de doubles représentant les échantillons audio.
+     * @param note   The note to synthesize.
+     * @param tempo  The tempo in beats per minute (BPM).
+     * @param volume The volume (between 0.0 and 1.0).
+     * @return A {@code double[]} array representing the audio samples.
      */
     @Override
-    public abstract double[] synthesize(Note note, int tempo, double volume);
+    public double[] synthesize(Note note, int tempo, double volume){
+        return this.baseSynth.synthesize(note, tempo, volume);
+    }
 }

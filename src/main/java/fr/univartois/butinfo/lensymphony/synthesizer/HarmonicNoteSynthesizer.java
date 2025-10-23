@@ -11,25 +11,25 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  */
 public class HarmonicNoteSynthesizer extends AbstractNoteSynthesizer {
 
-    private final NoteSynthesizer baseSynthesizer;
+    private final int harmonicsCount;
 
 
     /**
      * Creates a new HarmonicNoteSynthesizer that decorates another synthesizer.
      *
-     * @param baseSynthesizer The base synthesizer to decorate.
+     * @param baseSynth The base synthesizer to decorate.
      * @param harmonicsCount  The number of harmonics to add.
      */
-    public HarmonicNoteSynthesizer(NoteSynthesizer baseSynthesizer, int harmonicsCount) {
-        super(harmonicsCount);
-        this.baseSynthesizer = baseSynthesizer;
+    public HarmonicNoteSynthesizer(NoteSynthesizer baseSynth, int harmonicsCount) {
+        super(baseSynth);
+        this.harmonicsCount = harmonicsCount;
 
     }
 
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
 // We retrieve the basic signal and modify it directly.
-    double[] samples = baseSynthesizer.synthesize(note, tempo, volume);
+    double[] samples = super.synthesize(note, tempo, volume);
 
         double frequency = note.getFrequency();
         double duration = note.getDuration(tempo);
