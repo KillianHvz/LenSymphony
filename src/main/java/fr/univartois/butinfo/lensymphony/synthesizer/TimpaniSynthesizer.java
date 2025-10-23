@@ -25,7 +25,7 @@ public final class TimpaniSynthesizer implements NoteSynthesizer {
     /**
      * The single shared instance of this synthesizer (Singleton pattern).
      */
-    private static final TimpaniSynthesizer instance = new TimpaniSynthesizer();
+    private static final TimpaniSynthesizer INSTANCE = new TimpaniSynthesizer();
 
     /**
      * Private constructor to prevent external instantiation.
@@ -40,7 +40,7 @@ public final class TimpaniSynthesizer implements NoteSynthesizer {
      * @return The unique {@code NoteSynthesizer} instance.
      */
     public static NoteSynthesizer getInstance() {
-        return instance;
+        return INSTANCE;
     }
 
     /**
