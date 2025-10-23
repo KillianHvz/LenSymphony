@@ -18,15 +18,15 @@ public abstract class AbstractNoteSynthesizer implements NoteSynthesizer {
     /**
      * Number of harmonics to add to the base signal.
      */
-    protected final int harmonicsCount;
+    protected final NoteSynthesizer baseSynth;
 
     /**
      * Constructs an {@code AbstractNoteSynthesizer}.
      *
-     * @param harmonicsCount The number of harmonics to use.
+     * @param baseSynth The number of harmonics to use.
      */
-    protected AbstractNoteSynthesizer(int harmonicsCount) {
-        this.harmonicsCount = harmonicsCount;
+    protected AbstractNoteSynthesizer(NoteSynthesizer baseSynth) {
+        this.baseSynth = baseSynth;
     }
 
     /**
@@ -39,5 +39,7 @@ public abstract class AbstractNoteSynthesizer implements NoteSynthesizer {
      * @return A {@code double[]} array representing the audio samples.
      */
     @Override
-    public abstract double[] synthesize(Note note, int tempo, double volume);
+    public double[] synthesize(Note note, int tempo, double volume){
+        return this.baseSynth.synthesize(note, tempo, volume);
+    }
 }
