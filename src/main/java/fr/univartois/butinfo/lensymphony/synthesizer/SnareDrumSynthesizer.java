@@ -119,7 +119,11 @@ public class SnareDrumSynthesizer implements NoteSynthesizer {
         double totalTime = durationMs / 1000.0;
         int sampleCount = (int) (totalTime * SAMPLE_RATE);
         double[] samples = new double[sampleCount];
+        double [] si = new double[sampleCount];
 
+        if (note.getFrequency()==0){
+            return si;
+        }
         for (int i = 0; i < sampleCount; i++) {
             double t = (double) i / SAMPLE_RATE;
             samples[i] = volume * calculateEnvelope(t) * random.nextDouble(-1, 1);
