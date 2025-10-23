@@ -342,6 +342,28 @@ class SnareDrumSynthesizer implements NoteSynthesizer {
     + calculateEnvelope(t : double)
     + synthesize(note : Note, tempo: int, volume : double) : double[]
 }
+SnareDrumSynthesizer ..|> NoteSynthesizer
+
+class TriangleSynthesizer implements NoteSynthesizer{
+    - {static} INSTANCE : TriangleSynthesizer
+
+    + {static} getInstance() : TriangleSynthesizer
+    - TriangleSynthesizer()
+    + synthesize(note : Note, tempo : int, volume : double) : double[]
+
+}
+TriangleSynthesizer ..|> NoteSynthesizer
+
+class XylophoneSynthesizer implements NoteSynthesizer{
+    - {static} INSTANCE : XylophoneSynthesizer
+
+    + {static} getInstance() : XylophoneSynthesizer
+    - XylophoneSynthesizer
+    + synthesize(note : Note, tempo : int, volume : double) : double[]
+}
+XylophoneSynthesizer ..|> NoteSynthesizer
+
+
 
 ' ------------ '
 ' Main classes '
