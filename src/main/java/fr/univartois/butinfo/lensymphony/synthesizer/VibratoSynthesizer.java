@@ -80,7 +80,7 @@ public class VibratoSynthesizer extends AbstractNoteSynthesizer {
      */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        double[] originalSamples = baseSynth.synthesize(note, tempo, volume);
+        double[] originalSamples = super.synthesize(note, tempo, volume);
 
         double[] vibratoSamples = new double[originalSamples.length];
         for (int i = 0; i < originalSamples.length; i++) {
