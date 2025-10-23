@@ -13,18 +13,19 @@ import javax.sound.midi.Synthesizer;
  * @author Lebas Enzo
  * @version 0.1.0
  */
-public class XylophoneSynthesizer implements NoteSynthesizer {
+public final class XylophoneSynthesizer implements NoteSynthesizer {
     /**
      * The single instance of the synthesizer (Singleton).
      */
-    private static XylophoneSynthesizer instance = new  XylophoneSynthesizer() ;
+    private static final XylophoneSynthesizer INSTANCE = new  XylophoneSynthesizer() ;
     /**
      * Returns the single instance of the triangle synthesiser.
      *
      * @return The single instance of {@code TriangleSynthesizer}.
      */
     public static XylophoneSynthesizer getInstance() {
-        return instance;
+
+        return INSTANCE;
     }
     /**
      * Private constructor to prevent direct instantiation.
@@ -44,11 +45,11 @@ public class XylophoneSynthesizer implements NoteSynthesizer {
      */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        if (note.getFrequency() == 0) {
-            return new double[0];
-        }
         int numberS = (int) (note.getDuration(tempo) * SAMPLE_RATE / 1000.0);
         double[] si = new double[numberS];
+        if (note.getFrequency() == 0) {
+            return si;
+        }
         int n = 5;
         double f = note.getFrequency();
 
