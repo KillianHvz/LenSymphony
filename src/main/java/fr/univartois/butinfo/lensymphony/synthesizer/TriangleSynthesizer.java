@@ -8,18 +8,18 @@ import fr.univartois.butinfo.lensymphony.notes.Note;
  * @author Lebas Enzo
  * @version 0.1.0
  */
-public class TriangleSynthesizer implements NoteSynthesizer {
+public final class TriangleSynthesizer implements NoteSynthesizer {
     /**
      * The single instance of the synthesizer (Singleton).
      */
-    private static TriangleSynthesizer instance = new  TriangleSynthesizer() ;
+    private static final TriangleSynthesizer INSTANCE = new  TriangleSynthesizer() ;
     /**
      * Retourne l’instance unique du synthétiseur du triangle.
      *
      * @return L’unique instance de {@code TriangleSynthesizer}.
      */
     public static TriangleSynthesizer getInstance() {
-        return instance;
+        return INSTANCE;
     }
     /**
      * Constructeur privé pour empêcher l’instanciation directe.
@@ -39,11 +39,11 @@ public class TriangleSynthesizer implements NoteSynthesizer {
      */
     @Override
     public double[] synthesize(Note note, int tempo, double volume) {
-        if (note.getFrequency() == 0) {
-            return new double[0];
-        }
         int numberS = (int) (note.getDuration(tempo) * SAMPLE_RATE / 1000.0);
         double[] si = new double[numberS];
+        if (note.getFrequency() == 0) {
+            return si;
+        }
         int n = 7;
 
         for (int i = 0; i < numberS; i++) {
