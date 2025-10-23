@@ -163,10 +163,15 @@ enum Instrument {
     + ORGAN
     + VIOLIN
     + GUITAR
-    + PIANO
     + FLUTE
     + TAMTAM
     + MARACAS
+    + BASS_DRUM
+    + TIMPANI
+    + SNARE
+    + CYMBAL
+    + TRIANGLE
+    + XYLOPHONE
     + Instrument(synthesizer : NoteSynthesizer)
     + getSynthesizer() : NoteSynthesizer
 }
@@ -182,7 +187,6 @@ class Fermata implements Note {
 }
 Fermata ..|> Note
 
-' NEW: Dotted Note Decorator '
 class DottedNote implements Note {
     - decoratedNote : Note
 
@@ -192,8 +196,6 @@ class DottedNote implements Note {
 }
 DottedNote ..|> Note
 DottedNote --> Note : << decorates >>
-
-
 
 ' ------- '
 ' Parsing '
@@ -217,153 +219,21 @@ interface NoteSynthesizer {
     + {abstract} synthesize(note: Note, tempo: int, volume: double): double[]
 }
 
-abstract class AbstractNoteSynthesizer implements NoteSynthesizer {
-    # baseSynth : NoteSynthesizer
+' ------------------ '
+' Timpani Synthesizer '
+' ------------------ '
 
-    # AbstractNoteSynthesizer(baseSynth : NoteSynthesizer)
-    + synthesize(note : Note, tempo : int, volume : double)
-}
-
-class PureNoteSynthesizer implements NoteSynthesizer {
-    - {static} instance : PureNoteSynthesizer
-    
-    - PureNoteSynthesizer()
-    + {static} getInstance() : PureNoteSynthesizer
-    + synthesize(note: Note, tempo: int, volume: double): double[]
-}
-
-PureNoteSynthesizer --> NoteSynthesizer : use
-
-
-class HarmonicNoteSynthesizer extends AbstractNoteSynthesizer {
-    - harmonicsCount : int
-    
-    + HarmonicNoteSynthesizer(baseSynth : NoteSynthesizer, harmonicsCount : int)
+class TimpaniSynthesizer implements NoteSynthesizer {
+    - {static} INSTANCE : TimpaniSynthesizer
+    - TimpaniSynthesizer()
+    + {static} getInstance() : NoteSynthesizer
     + synthesize(note : Note, tempo : int, volume : double) : double[]
 }
-HarmonicNoteSynthesizer --> NoteSynthesizer : << decorates >>
 
+TimpaniSynthesizer ..|> NoteSynthesizer
 
-class ADSRNoteSynthesizer extends AbstractNoteSynthesizer {
-    - attack : double
-    - decay : double
-    - sustain : double
-    - release : double
-
-    + ADSRNoteSynthesizer(baseSynth : NoteSynthesizer, attack : double, decay : double, sustain : double, release : double)
-    + synthesize(note : Note, tempo : int, volume : double) : double[]
-}
-ADSRNoteSynthesizer --> NoteSynthesizer : << decorates >>
-
-interface MusicSynthesizer {
-    + {abstract} synthesize(): void
-    + {abstract} getSamples(): double[]
-    + {abstract} getAudioData(): byte[]
-    + {abstract} play(): void
-    + {abstract} save(filename: String): void
-}
-
-class SimpleMusicSynthesizer implements MusicSynthesizer {
-    - {static} DEFAULT_VOLUME: double
-    - notes: Iterable<Note>
-    - synthesizer: NoteSynthesizer
-    - tempo: int
-    - samples: double[]
-
-    + SimpleMusicSynthesizer(tempo: int, notes: Iterable<Note>, synthetizer: NoteSynthesizer)
-    + synthesize(): void
-    + getSamples(): double[]
-}
-
-SimpleMusicSynthesizer o-- "*" Note
-SimpleMusicSynthesizer o-- "1" NoteSynthesizer
-
-class CompositeMusicSynthesizer implements MusicSynthesizer {
-    - synthesizers : List<MusicSynthesizer>
-    - mixedSamples : double[]
-
-    + CompositeMusicSynthesizer(synthesizers : List<MusicSynthesizer>)
-    + synthesize() : void
-    + getSamples() : double[]
-    + getSynthesizerCount() : int
-}
-
-class NoiseSynthesizer extends AbstractNoteSynthesizer {
-    - intensity : double
-    - random : Random
-
-    + NoiseSynthesizer(intensity : double , baseSynth : NoteSynthesizer)
-    + synthesize(note : Note, tempo : int, volume : double)
-}
-
-class VibratoSynthesizer extends AbstractNoteSynthesizer {
-    - depth : double
-    - speed : double
-
-    + VibratoSynthesizer(depth : double, speed : double, baseSynth : NoteSynthesizer)
-    + synthesize(note : Note, tempo : int, volume : double)
-}
-
-VibratoSynthesizer --> AbstractNoteSynthesizer
-NoiseSynthesizer --> AbstractNoteSynthesizer
-
-CompositeMusicSynthesizer ..|> MusicSynthesizer
-
-class HarmonicNoteSynthesizer extends AbstractNoteFactory {
-    - harmonicsCount : int
-    - hFunction : IntUnaryOperator
-    - aFunction : BiFunction<int,double,double>
-
-    + HarmonicsComplex(baseSynth : NoteSynthesizer, harmonicsCount : int, hFunction : IntUnaryOperator, aFunction : BiFunction<int,double,double>)
-    + HarmonicsComplex(baseSynth : NoteSynthesizer, harmonicsCount : int)
-    + synthesize(note : Note, tempo: int, volume : double)
-
-}
-
-HarmonicsComplex --> AbstractNoteFactory
-
-class CymbaleSynthesizer implements NoteSynthesizer {
-    - attackTime : double
-    - decayTime : double
-    - random : Random
-
-    + CymbaleSynthesizer()
-    + calculateEnvelope(t : double) : double
-    + synthesize(note : Note, tempo: int, volume : double) : double[]
-}
-
-CymbaleSynthesizer ..|> NoteSynthesizer
-
-class SnareDrumSynthesizer implements NoteSynthesizer {
-    - attackTime : double
-    - random : Random
-
-    + SnareDrumSynthesizer()
-    + calculateEnvelope(t : double)
-    + synthesize(note : Note, tempo: int, volume : double) : double[]
-}
-SnareDrumSynthesizer ..|> NoteSynthesizer
-
-class TriangleSynthesizer implements NoteSynthesizer{
-    - {static} INSTANCE : TriangleSynthesizer
-
-    + {static} getInstance() : TriangleSynthesizer
-    - TriangleSynthesizer()
-    + synthesize(note : Note, tempo : int, volume : double) : double[]
-
-}
-TriangleSynthesizer ..|> NoteSynthesizer
-
-class XylophoneSynthesizer implements NoteSynthesizer{
-    - {static} INSTANCE : XylophoneSynthesizer
-
-    + {static} getInstance() : XylophoneSynthesizer
-    - XylophoneSynthesizer
-    + synthesize(note : Note, tempo : int, volume : double) : double[]
-}
-XylophoneSynthesizer ..|> NoteSynthesizer
-
-
+note "Singleton Pattern" as N1
+N1 .. TimpaniSynthesizer
 
 ' ------------ '
 ' Main classes '
@@ -381,6 +251,8 @@ LenSymphony --> Score : << uses >>
 LenSymphony --> Staff : << uses >>
 
 @enduml
+
+
 
 ```
 
