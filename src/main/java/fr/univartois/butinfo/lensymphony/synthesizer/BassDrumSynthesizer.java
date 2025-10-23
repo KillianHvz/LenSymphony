@@ -20,7 +20,7 @@ public final class BassDrumSynthesizer implements NoteSynthesizer {
     /**
      * The single shared instance of this synthesizer (Singleton pattern).
      */
-    private static final BassDrumSynthesizer instance = new BassDrumSynthesizer();
+    private static final BassDrumSynthesizer INSTANCE = new BassDrumSynthesizer();
 
     /**
      * Private constructor to prevent external instantiation.
@@ -36,7 +36,7 @@ public final class BassDrumSynthesizer implements NoteSynthesizer {
      * @return The unique {@code NoteSynthesizer} instance.
      */
     public static NoteSynthesizer getInstance() {
-        return instance;
+        return INSTANCE;
     }
 
     /**
