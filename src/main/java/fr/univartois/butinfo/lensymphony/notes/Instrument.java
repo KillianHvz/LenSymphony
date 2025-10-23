@@ -120,6 +120,44 @@ public enum Instrument {
             )
     )),
 
+    /**
+     * Bass Drum (Kick)
+     * A deep percussive sound with exponential amplitude decay
+     * and frequency drop (60 Hz → 40 Hz).
+     */
+    BASS_DRUM(BassDrumSynthesizer.getInstance()),
+
+    /**
+     * Timpani
+     * A resonant low drum sound whose frequency depends on the note played.
+     */
+    TIMPANI(TimpaniSynthesizer.getInstance()),
+
+    /**
+     * Snare Drum
+     * A short, noisy, crisp percussive sound.
+     */
+    SNARE(SnareDrumSynthesizer.getInstance()),
+
+    /**
+     * Cymbal
+     * Metallic sound using noise and fast attack–decay envelope.
+     */
+    CYMBAL(CymbaleSynthesizer.getInstance()),
+
+    /**
+     * Triangle
+     * Bright, inharmonic metallic ringing sound.
+     */
+    TRIANGLE(TriangleSynthesizer.getInstance()),
+
+    /**
+     * Xylophone
+     * Bright percussive wooden sound composed of exponential harmonics.
+     */
+    XYLOPHONE(XylophoneSynthesizer.getInstance()),
+
+
 
 
 
