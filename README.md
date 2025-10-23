@@ -10,7 +10,9 @@ synthesize the sound of a complete musical piece using virtual instruments.
 This library is composed of the following classes:
 
 ```plantuml
+@startuml
 hide empty members
+skinparam classAttributeIconSize 0
 
 ' -------------------- '
 ' Note representations '
@@ -87,9 +89,9 @@ AbstractNoteFactory --> Note : << creates >>
 class RestNote implements Note {
     - value : NoteValue
 
-    + RestNote(value: NoteValue)
+    + RestNote(value : NoteValue)
     + getFrequency() : double
-    + getDuration(tempo: int): int
+    + getDuration(tempo : int): int
 }
 
 RestNote ..|> Note
@@ -99,11 +101,11 @@ class MusicalNote implements Note {
     - pitch : NotePitch
     - value : NoteValue
 
-    + MusicalNote(pitch: NotePitch, value: NoteValue)
+    + MusicalNote(pitch : NotePitch, value : NoteValue)
     + getPitch() : NotePitch
     + getValue() : NoteValue
     + getFrequency() : double
-    + getDuration(tempo: int) : int
+    + getDuration(tempo : int) : int
     + toString() : String
 }
 
@@ -116,19 +118,19 @@ class SimpleNoteFactory implements AbstractNoteFactory {
 
     - SimpleNoteFactory()
     + {static} getInstance : SimpleNoteFactory
-    + createNote(pitch: NotePitch, value: NoteValue) : Note
-    + createRest(value: NoteValue) : Note
-    + createDottedNote(note: Note): Note
+    + createNote(pitch : NotePitch, value : NoteValue) : Note
+    + createRest(value : NoteValue) : Note
+    + createDottedNote(note : Note): Note
     + createFermataOn(note : Note): Note
     + createTiedNotes(notes : List<Note>): Note
-
 }
-noteFactory ..|> AbstractNoteFactory
-noteFactory --> Note : crée
-noteFactory --> NotePitch : utilise
-noteFactory --> NoteValue : utilise
-noteFactory --> MusicalNote : crée
-noteFactory --> RestNote : crée
+
+SimpleNoteFactory ..|> AbstractNoteFactory
+SimpleNoteFactory --> Note : crée
+SimpleNoteFactory --> NotePitch : utilise
+SimpleNoteFactory --> NoteValue : utilise
+SimpleNoteFactory --> MusicalNote : crée
+SimpleNoteFactory --> RestNote : crée
 
 class TiedNote implements Note {
     - notes : List<Note>
@@ -136,8 +138,8 @@ class TiedNote implements Note {
     + TiedNote(List<Note> notes)
     + getFrequency() : double
     + getDuration(int tempo) : int
-
 }
+
 TiedNote ..|> Note
 
 class Staff {
@@ -158,6 +160,13 @@ enum Instrument {
     - synthesizer : NoteSynthesizer
 
     + PIANO
+    + ORGAN
+    + VIOLIN
+    + GUITAR
+    + PIANO
+    + FLUTE
+    + TAMTAM
+    + MARACAS
     + Instrument(synthesizer : NoteSynthesizer)
     + getSynthesizer() : NoteSynthesizer
 }
@@ -172,6 +181,18 @@ class Fermata implements Note {
     + getDuration() : int
 }
 Fermata ..|> Note
+
+' NEW: Dotted Note Decorator '
+class DottedNote implements Note {
+    - decoratedNote : Note
+
+    + DottedNote(decoratedNote : Note)
+    + getFrequency() : double
+    + getDuration(tempo : int) : int
+}
+DottedNote ..|> Note
+DottedNote --> Note : << decorates >>
+
 
 
 ' ------- '
@@ -196,6 +217,44 @@ interface NoteSynthesizer {
     + {abstract} synthesize(note: Note, tempo: int, volume: double): double[]
 }
 
+abstract class AbstractNoteSynthesizer implements NoteSynthesizer {
+    # baseSynth : NoteSynthesizer
+
+    # AbstractNoteSynthesizer(baseSynth : NoteSynthesizer)
+    + synthesize(note : Note, tempo : int, volume : double)
+}
+
+class PureNoteSynthesizer implements NoteSynthesizer {
+    - {static} instance : PureNoteSynthesizer
+    
+    - PureNoteSynthesizer()
+    + {static} getInstance() : PureNoteSynthesizer
+    + synthesize(note: Note, tempo: int, volume: double): double[]
+}
+
+PureNoteSynthesizer --> NoteSynthesizer : use
+
+
+class HarmonicNoteSynthesizer extends AbstractNoteSynthesizer {
+    - harmonicsCount : int
+    
+    + HarmonicNoteSynthesizer(baseSynth : NoteSynthesizer, harmonicsCount : int)
+    + synthesize(note : Note, tempo : int, volume : double) : double[]
+}
+HarmonicNoteSynthesizer --> NoteSynthesizer : << decorates >>
+
+
+class ADSRNoteSynthesizer extends AbstractNoteSynthesizer {
+    - attack : double
+    - decay : double
+    - sustain : double
+    - release : double
+
+    + ADSRNoteSynthesizer(baseSynth : NoteSynthesizer, attack : double, decay : double, sustain : double, release : double)
+    + synthesize(note : Note, tempo : int, volume : double) : double[]
+}
+ADSRNoteSynthesizer --> NoteSynthesizer : << decorates >>
+
 interface MusicSynthesizer {
     + {abstract} synthesize(): void
     + {abstract} getSamples(): double[]
@@ -219,16 +278,6 @@ class SimpleMusicSynthesizer implements MusicSynthesizer {
 SimpleMusicSynthesizer o-- "*" Note
 SimpleMusicSynthesizer o-- "1" NoteSynthesizer
 
-class PureNoteSynthesizer implements NoteSynthesizer {
-    - {static} instance : PureNoteSynthesizer
-    
-    - PureNoteSynthesizer()
-    + {static} getInstance() : PureNoteSynthesizer
-    + synthesize(note: Note, tempo: int, volume: double): double[]
-}
-
-PureNoteSynthesizer --> NoteSynthesizer : use
-
 class CompositeMusicSynthesizer implements MusicSynthesizer {
     - synthesizers : List<MusicSynthesizer>
     - mixedSamples : double[]
@@ -239,31 +288,58 @@ class CompositeMusicSynthesizer implements MusicSynthesizer {
     + getSynthesizerCount() : int
 }
 
+class NoiseSynthesizer extends AbstractNoteSynthesizer {
+    - intensity : double
+    - random : Random
+
+    + NoiseSynthesizer(intensity : double , baseSynth : NoteSynthesizer)
+    + synthesize(note : Note, tempo : int, volume : double)
+}
+
+class VibratoSynthesizer extends AbstractNoteSynthesizer {
+    - depth : double
+    - speed : double
+
+    + VibratoSynthesizer(depth : double, speed : double, baseSynth : NoteSynthesizer)
+    + synthesize(note : Note, tempo : int, volume : double)
+}
+
+VibratoSynthesizer --> AbstractNoteSynthesizer
+NoiseSynthesizer --> AbstractNoteSynthesizer
+
 CompositeMusicSynthesizer ..|> MusicSynthesizer
+
+class HarmonicNoteSynthesizer extends AbstractNoteFactory {
+    - harmonicsCount : int
+    - hFunction : IntUnaryOperator
+    - aFunction : BiFunction<int,double,double>
+
+    + HarmonicsComplex(baseSynth : NoteSynthesizer, harmonicsCount : int, hFunction : IntUnaryOperator, aFunction : BiFunction<int,double,double>)
+    + HarmonicsComplex(baseSynth : NoteSynthesizer, harmonicsCount : int)
+    + synthesize(note : Note, tempo: int, volume : double)
+
+}
+
+HarmonicsComplex --> AbstractNoteFactory
+
 
 ' ------------ '
 ' Main classes '
 ' ------------ '
 
-class Example {
-    - {static} noteFactory: AbstractNoteFactory
-    - {static} noteSynthesizer: NoteSynthesizer
-    + {static} main(args: String[]): void
-}
-
 class LenSymphony {
     - {static} noteFactory: AbstractNoteFactory
-    - {static} noteSynthesizer: NoteSynthesizer
     + {static} main(args: String[]): void
 }
 
-
-Example --> AbstractNoteFactory : << uses >>
-Example --> MusicXMLSaxParser : << uses >>
-Example --> NoteSynthesizer : << uses >>
 LenSymphony --> AbstractNoteFactory : << uses >>
 LenSymphony --> MusicXMLSaxParser : << uses >>
-LenSymphony --> NoteSynthesizer : << uses >>
+LenSymphony --> MusicSynthesizer : << uses >>
+LenSymphony --> Score : << uses >>
+LenSymphony --> Staff : << uses >>
+
+@enduml
+
 ```
 
 ## Feature list
@@ -277,14 +353,14 @@ LenSymphony --> NoteSynthesizer : << uses >>
 | Representation of a point on a note                    |                             |        Killian   |
 | Representation of a tie between notes                  |                 Singleton            |      Léo     |
 | Representation of a staff                              |                    Iterator         |      Enzo     |
-| Traversal of notes/silences in a staff                 |                             |           |
+| Traversal of notes/silences in a staff                 |                             |    Enzo       |  
 | Representation of a musical piece                      |                      Iterator       |     Killian      |
 | -Creation of musical elements (notes, silences)         |                             |     Killian, Enzo     |
 | -Generation of the "pure" sound for a note              |                             |     Léo      |
-| Addition of harmonics to the sound of a note           |                             |     Enzo      |
-| Application of an ADSR envelope to the sound of a note |                             |     Killian     |
-| Application of a vibrato to the sound of a note        |                             |           |
-| Addition of random noise to the sound of a note        |                             |           |
+| Addition of harmonics to the sound of a note           |           Decorator                   |     Enzo      |
+| Application of an ADSR envelope to the sound of a note |           Decorator                  |     Killian     |
+| Application of a vibrato to the sound of a note        |           Decorator                   |    Léo       |
+| Addition of random noise to the sound of a note        |           Decorator                   |    Léo       |
 | Synthesis of the bass drum sound                       |                             |           |
 | Synthesis of the snare drum sound                      |                             |           |
 | Synthesis of the cymbal sound                          |                             |           |
