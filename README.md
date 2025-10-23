@@ -322,6 +322,18 @@ class HarmonicNoteSynthesizer extends AbstractNoteFactory {
 
 HarmonicsComplex --> AbstractNoteFactory
 
+class CymbaleSynthesizer implements NoteSynthesizer {
+    - attackTime : double
+    - decayTime : double
+    - random : Random
+
+    + CymbaleSynthesizer()
+    + calculateEnvelope(t : double) : double
+    + synthesize(note : Note, tempo: int, volume : double) : double[]
+}
+
+CymbaleSynthesizer ..|> NoteSynthesizer
+
 
 ' ------------ '
 ' Main classes '
