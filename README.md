@@ -326,9 +326,9 @@ LenSymphony --> Staff : << uses >>
 | Synthesis of the triangle sound                        |            Singleton                 |     Enzo      |
 | Synthesis of the timpani sound                         |            Singleton                 |    Killian       |
 | Synthesis of the xylophone sound                       |            Singleton                 |      Enzo     |
-| Definition of virtual instruments                      |                             |           |
-| Synthesis of the ensemble piece sound                  |                             |           |
-| Command line management                                |                             |           |
+| Definition of virtual instruments                      |                             |       Leo    |
+| Synthesis of the ensemble piece sound                  |                             |       Enzo    |
+| Command line management                                |                             |     Killian      |
 
 ## Team
 
