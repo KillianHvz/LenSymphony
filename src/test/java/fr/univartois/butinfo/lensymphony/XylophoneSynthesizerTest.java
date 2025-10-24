@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Basic tests for {@link XylophoneSynthesizer}.
  * @author Lebas Enzo
- * @version 0.1.0
+ * @version 0.2.0
  */
 public class XylophoneSynthesizerTest {
 
@@ -20,6 +20,7 @@ public class XylophoneSynthesizerTest {
     void setUp() {
         synth = XylophoneSynthesizer.getInstance();
     }
+
     /**
      * Checks that the synthesis of a normal note returns a non-empty array.
      */
@@ -42,8 +43,9 @@ public class XylophoneSynthesizerTest {
         assertNotNull(samples);
         assertTrue(samples.length > 0, "Le signal doit contenir des échantillons");
     }
+
     /**
-     * Checks that a zero frequency note (silence) returns an empty array.
+     * Checks that a zero-frequency note (silence) returns only zeros.
      */
     @Test
     void testSynthesizeSilence() {
@@ -61,9 +63,14 @@ public class XylophoneSynthesizerTest {
 
         double[] samples = synth.synthesize(silence, 120, 1.0);
 
-        assertNotNull(samples);
-        assertEquals(0, samples.length, "Un silence ne doit pas produire de son");
+        assertNotNull(samples, "Le tableau ne doit pas être null pour un silence");
+        assertTrue(samples.length > 0, "Le signal de silence doit avoir une longueur correspondant à la durée");
+
+        for (double sample : samples) {
+            assertEquals(0.0, sample, 1e-12, "Les échantillons d'un silence doivent être nuls");
+        }
     }
+
     /**
      * Checks that the volume affects the amplitude of the generated signal.
      */

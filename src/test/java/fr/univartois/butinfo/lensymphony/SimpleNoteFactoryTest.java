@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * Unit tests for the {@link SimpleNoteFactory} class.
  *
  * @author Killian
- * @version 0.1.0
+ * @version 0.2.0
  */
 @DisplayName("Tests for SimpleNoteFactory")
 class SimpleNoteFactoryTest {
@@ -64,7 +64,6 @@ class SimpleNoteFactoryTest {
     @Test
     @DisplayName("Should create a DottedNote that lasts 1.5 times longer")
     void testCreateDottedNote() {
-        SimpleNoteFactory factory = SimpleNoteFactory.getInstance();
         NotePitch pitch = NotePitch.of(PitchClass.C, 4);
         NoteValue value = NoteValue.QUARTER;
 
@@ -81,21 +80,27 @@ class SimpleNoteFactoryTest {
     }
 
     @Test
-    @DisplayName("createFermataOn should return null (not implemented yet)")
-    void testCreateFermataOnReturnsNull() {
+    @DisplayName("createFermataOn should create a Fermata note")
+    void testCreateFermataOnReturnsFermata() {
         NotePitch pitch = NotePitch.of(PitchClass.D, 5);
         NoteValue value = NoteValue.WHOLE;
         Note note = new MusicalNote(pitch, value);
 
-        assertNull(factory.createFermataOn(note), "createFermataOn should return null for now");
+        Note fermataNote = factory.createFermataOn(note);
+
+        assertNotNull(fermataNote, "createFermataOn should not return null");
+        assertInstanceOf(Fermata.class, fermataNote, "createFermataOn should return a Fermata instance");
     }
 
     @Test
-    @DisplayName("createTiedNotes should return null (not implemented yet)")
-    void testCreateTiedNotesReturnsNull() {
+    @DisplayName("createTiedNotes should create a TiedNote instance")
+    void testCreateTiedNotesReturnsTiedNote() {
         Note n1 = new MusicalNote(NotePitch.of(PitchClass.F, 4), NoteValue.QUARTER);
         Note n2 = new MusicalNote(NotePitch.of(PitchClass.F, 4), NoteValue.QUARTER);
 
-        assertNull(factory.createTiedNotes(List.of(n1, n2)), "createTiedNotes should return null for now");
+        Note tied = factory.createTiedNotes(List.of(n1, n2));
+
+        assertNotNull(tied, "createTiedNotes should not return null");
+        assertInstanceOf(TiedNote.class, tied, "createTiedNotes should return a TiedNote instance");
     }
 }
