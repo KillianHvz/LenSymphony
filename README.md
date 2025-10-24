@@ -274,6 +274,21 @@ class LenSymphony {
     + {static} main(args: String[]): void
 }
 
+class LenSymphonyCLI implements Callable<Integer>{
+    - {static} noteFactory : AbstractNoteFactory
+    - inputFile : File
+    - outputFile : File
+    - play : boolean
+    - voiceInstruments : Map<Integer, String>
+
+    + call() : Integer
+    - buildInstrumentList(numberOfParts : int): List<Instrument>
+    - saveToFile(music : CompositeMusicSynthesizer, file : File) : void
+    - playMusic(music : CompositeMusicSynthesizer) : void
+}
+
+LenSymphonyCLI ..|> Callable<Integer>
+
 LenSymphony --> AbstractNoteFactory : << uses >>
 LenSymphony --> MusicXMLSaxParser : << uses >>
 LenSymphony --> MusicSynthesizer : << uses >>
