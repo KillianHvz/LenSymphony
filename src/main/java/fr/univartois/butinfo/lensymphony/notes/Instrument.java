@@ -26,7 +26,7 @@ public enum Instrument {
     VIOLIN(new VibratoSynthesizer(
             0.01, 5,
             new ADSRNoteSynthesizer(
-                    new HarmonicsComplex(new PureNoteSynthesizer(), 10),
+                    new HarmonicsComplex(new SawtoothWaveSynthesizer(), 10),
                     0.1, 0.2, 0.7, 0.3
             )
     )),
@@ -43,7 +43,7 @@ public enum Instrument {
             0.02, 3,
             new ADSRNoteSynthesizer(
                     new HarmonicsComplex(
-                            new PureNoteSynthesizer(),
+                            new SawtoothWaveSynthesizer(),
                             8,
                             i -> i,
                             (i, t) -> 1.5 / i
@@ -84,7 +84,7 @@ public enum Instrument {
                     0.003,
                     new ADSRNoteSynthesizer(
                             new HarmonicsComplex(
-                                    new PureNoteSynthesizer(),
+                                    new TriangleWaveSynthesizer(),
                                     5,
                                     i -> 2 * i - 1,
                                     (i, t) -> 1.0 / (3 * i - 1)
@@ -121,29 +121,16 @@ public enum Instrument {
     )),
 
     /**
-     * Bass Drum (Kick)
-     * A deep percussive sound with exponential amplitude decay
-     * and frequency drop (60 Hz → 40 Hz).
+     * Xylophone
+     * Bright percussive wooden sound composed of exponential harmonics.
      */
-    BASS_DRUM(BassDrumSynthesizer.getInstance()),
+    XYLOPHONE(XylophoneSynthesizer.getInstance()),
 
     /**
-     * Timpani
-     * A resonant low drum sound whose frequency depends on the note played.
+     * Xylophone
+     * Bright percussive wooden sound composed of exponential harmonics.
      */
-    TIMPANI(TimpaniSynthesizer.getInstance()),
-
-    /**
-     * Snare Drum
-     * A short, noisy, crisp percussive sound.
-     */
-    SNARE(SnareDrumSynthesizer.getInstance()),
-
-    /**
-     * Cymbal
-     * Metallic sound using noise and fast attack–decay envelope.
-     */
-    CYMBAL(CymbaleSynthesizer.getInstance()),
+    XYLOPHONE2(XylophoneSynthesizer.getInstance()),
 
     /**
      * Triangle
@@ -152,14 +139,34 @@ public enum Instrument {
     TRIANGLE(TriangleSynthesizer.getInstance()),
 
     /**
-     * Xylophone
-     * Bright percussive wooden sound composed of exponential harmonics.
+     * Snare Drum
+     * A short, noisy, crisp percussive sound.
      */
-    XYLOPHONE(XylophoneSynthesizer.getInstance()),
+    SNARE(SnareDrumSynthesizer.getInstance()),
+
+    /**
+     * Bass Drum (Kick)
+     * A deep percussive sound with exponential amplitude decay
+     * and frequency drop (60 Hz → 40 Hz).
+     */
+    BASS_DRUM(BassDrumSynthesizer.getInstance()),
+
+    /**
+     * Cymbal
+     * Metallic sound using noise and fast attack–decay envelope.
+     */
+    CYMBAL(new NoiseSynthesizer(
+            0.003,
+            CymbaleSynthesizer.getInstance()
+    )),
 
 
 
-
+    /**
+     * Timpani
+     * A resonant low drum sound whose frequency depends on the note played.
+     */
+    TIMPANI(TimpaniSynthesizer.getInstance()),
 
     /**
      * Organ
