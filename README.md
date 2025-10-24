@@ -219,6 +219,36 @@ interface NoteSynthesizer {
     + {abstract} synthesize(note: Note, tempo: int, volume: double): double[]
 }
 
+class SquareWaveSynthesizer implements NoteSynthesizer {
+    - {static} INSTANCE : SquareWaveSynthesizer
+
+    + SquareWaveSynthesizer()
+    + {static} getInstance() : SquareWaveSynthesizer
+    + synthesize(note : Note, tempo : int, volume : double) : double[]
+}
+
+SquareWaveSynthesizer ..|> NoteSynthesizer
+
+class TriangleWaveSynthesizer implements NoteSynthesizer {
+    - {static} INSTANCE : TriangleWaveSynthesizer
+
+    - TriangleWaveSynthesizer()
+    + {static} getInstance() : TriangleWaveSynthesizer
+    + synthesize(note : Note, tempo : int, volume : double) : double[]
+}
+
+TriangleWaveSynthesizer ..|> NoteSynthesizer
+
+class SawtoothWaveSynthesizer implements NoteSynthesizer {
+    - {static} INSTANCE : SawtoothWaveSynthesizer
+
+    + SawtoothWaveSynthesizer()
+    + {static} getInstance() : SawtoothWaveSynthesizer
+    + synthesize(note : Note, tempo : int, volume : double) : double[]
+}
+
+SawtoothWaveSynthesizer ..|> NoteSynthesizer
+
 ' ------------------ '
 ' Timpani Synthesizer '
 ' ------------------ '
