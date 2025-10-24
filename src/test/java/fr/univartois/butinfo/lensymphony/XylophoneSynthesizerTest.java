@@ -41,7 +41,7 @@ public class XylophoneSynthesizerTest {
         double[] samples = synth.synthesize(note, 120, 1.0);
 
         assertNotNull(samples);
-        assertTrue(samples.length > 0, "Le signal doit contenir des échantillons");
+        assertTrue(samples.length > 0, "The signal must contain samples");
     }
 
     /**
