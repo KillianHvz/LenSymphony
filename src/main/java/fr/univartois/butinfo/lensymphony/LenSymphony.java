@@ -98,6 +98,8 @@ public final class LenSymphony {
         };
 
         int index = 0;
+        double volume = 0.8;
+
 
         for (var notes : parts.values()) {
             // Assign a different instrument to each voice
@@ -112,7 +114,8 @@ public final class LenSymphony {
             SimpleMusicSynthesizer sms = new SimpleMusicSynthesizer(
                     piece.getTempo(),
                     staff,
-                    instrument.getSynthesizer()
+                    instrument.getSynthesizer(),
+                    volume
             );
             voices.add(sms);
         }
