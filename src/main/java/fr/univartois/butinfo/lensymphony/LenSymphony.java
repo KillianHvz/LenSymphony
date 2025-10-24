@@ -88,13 +88,20 @@ public final class LenSymphony {
         // List of synthesizers (one per voice)
         List<MusicSynthesizer> voices = new ArrayList<>();
 
-        // Array of available instruments
-        Instrument[] instruments = Instrument.values();
+        Instrument[] selectedInstruments = {
+                Instrument.XYLOPHONE,
+                Instrument.XYLOPHONE2,
+                Instrument.TRIANGLE,
+                Instrument.SNARE,
+                Instrument.BASS_DRUM,
+                Instrument.CYMBAL
+        };
+
         int index = 0;
 
         for (var notes : parts.values()) {
             // Assign a different instrument to each voice
-            Instrument instrument = instruments[index % instruments.length];
+            Instrument instrument = selectedInstruments[index % selectedInstruments.length];
             index++;
 
             Staff staff = new Staff(instrument);
