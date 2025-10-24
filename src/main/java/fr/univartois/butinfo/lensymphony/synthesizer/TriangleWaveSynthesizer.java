@@ -11,7 +11,7 @@ public class TriangleWaveSynthesizer implements NoteSynthesizer {
      * Private constructor to prevent external instantiation.
      * Use {@link #getInstance()} to retrieve the instance.
      */
-    private TriangleWaveSynthesizer() {}
+    public TriangleWaveSynthesizer() {}
     /**
      * Returns the singleton instance of this synthesizer.
      *

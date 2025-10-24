@@ -26,7 +26,7 @@ public enum Instrument {
     VIOLIN(new VibratoSynthesizer(
             0.01, 5,
             new ADSRNoteSynthesizer(
-                    new HarmonicsComplex(new PureNoteSynthesizer(), 10),
+                    new HarmonicsComplex(new SawtoothWaveSynthesizer(), 10),
                     0.1, 0.2, 0.7, 0.3
             )
     )),
@@ -43,7 +43,7 @@ public enum Instrument {
             0.02, 3,
             new ADSRNoteSynthesizer(
                     new HarmonicsComplex(
-                            new PureNoteSynthesizer(),
+                            new SawtoothWaveSynthesizer(),
                             8,
                             i -> i,
                             (i, t) -> 1.5 / i
@@ -84,7 +84,7 @@ public enum Instrument {
                     0.003,
                     new ADSRNoteSynthesizer(
                             new HarmonicsComplex(
-                                    new PureNoteSynthesizer(),
+                                    new TriangleWaveSynthesizer(),
                                     5,
                                     i -> 2 * i - 1,
                                     (i, t) -> 1.0 / (3 * i - 1)
@@ -155,7 +155,11 @@ public enum Instrument {
      * Cymbal
      * Metallic sound using noise and fast attack–decay envelope.
      */
-    CYMBAL(CymbaleSynthesizer.getInstance()),
+    CYMBAL(new NoiseSynthesizer(
+            0.003,
+            CymbaleSynthesizer.getInstance()
+    )),
+
 
 
     /**

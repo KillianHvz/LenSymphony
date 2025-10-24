@@ -20,6 +20,8 @@ import fr.univartois.butinfo.lensymphony.synthesizer.CompositeMusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.CompositeMusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.MusicSynthesizer;
 import fr.univartois.butinfo.lensymphony.synthesizer.SimpleMusicSynthesizer;
+import fr.univartois.butinfo.lensymphony.musicxml.WavFileWriter;
+
 
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
@@ -139,7 +141,7 @@ public final class LensSymphonyCLI implements Callable<Integer> {
 
         if (voiceInstruments.isEmpty()) {
             instruments.add(Instrument.XYLOPHONE);
-            instruments.add(Instrument.XYLOPHONE);
+            instruments.add(Instrument.XYLOPHONE2);
             instruments.add(Instrument.TRIANGLE);
             instruments.add(Instrument.SNARE);
             instruments.add(Instrument.BASS_DRUM);
@@ -166,11 +168,12 @@ public final class LensSymphonyCLI implements Callable<Integer> {
     }
 
     private void saveToFile(CompositeMusicSynthesizer music, File file) throws Exception {
-        System.err.println("Warning: Save functionality not yet implemented");
+        System.out.println("Saving music to: " + file.getAbsolutePath());
+        WavFileWriter.write(file, music.getSamples());
+        System.out.println("File successfully saved!");
     }
 
     private void playMusic(CompositeMusicSynthesizer music) throws Exception {
         music.play();
-        System.err.println("Warning: Play functionality not yet implemented");
     }
 }

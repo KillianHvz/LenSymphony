@@ -58,6 +58,6 @@ jar {
 }
 
 application {
-    mainClass = 'fr.univartois.butinfo.lensymphony.LenSymphony'
+    mainClass = 'fr.univartois.butinfo.lensymphony.LensSymphonyCLI'
 }
 
