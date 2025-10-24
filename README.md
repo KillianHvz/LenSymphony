@@ -275,12 +275,12 @@ LenSymphony --> Staff : << uses >>
 | Application of an ADSR envelope to the sound of a note |           Decorator                  |     Killian     |
 | Application of a vibrato to the sound of a note        |           Decorator                   |    Léo       |
 | Addition of random noise to the sound of a note        |           Decorator                   |    Léo       |
-| Synthesis of the bass drum sound                       |                             |           |
-| Synthesis of the snare drum sound                      |                             |           |
-| Synthesis of the cymbal sound                          |                             |           |
-| Synthesis of the triangle sound                        |                             |           |
-| Synthesis of the timpani sound                         |                             |           |
-| Synthesis of the xylophone sound                       |                             |           |
+| Synthesis of the bass drum sound                       |           Singleton                  |     Killian      |
+| Synthesis of the snare drum sound                      |             Singleton                |    Léo       |
+| Synthesis of the cymbal sound                          |              Singleton               |    Léo       |
+| Synthesis of the triangle sound                        |            Singleton                 |     Enzo      |
+| Synthesis of the timpani sound                         |            Singleton                 |    Killian       |
+| Synthesis of the xylophone sound                       |            Singleton                 |      Enzo     |
 | Definition of virtual instruments                      |                             |           |
 | Synthesis of the ensemble piece sound                  |                             |           |
 | Command line management                                |                             |           |
