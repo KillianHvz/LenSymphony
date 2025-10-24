@@ -12,7 +12,7 @@ public class PureNoteSynthesizer implements NoteSynthesizer {
     /**
      * The single instance of the synthesizer (Singleton pattern).
      */
-    private static PureNoteSynthesizer instance;
+    private static PureNoteSynthesizer INSTANCE = new PureNoteSynthesizer();
 
     /**
      * Private constructor to prevent external instantiation.
@@ -27,10 +27,7 @@ public class PureNoteSynthesizer implements NoteSynthesizer {
      * @return the singleton instance of PureNoteSynthesizer
      */
     public static PureNoteSynthesizer getInstance() {
-        if (instance == null) {
-            instance = new PureNoteSynthesizer();
-        }
-        return instance;
+        return INSTANCE;
     }
 
     /**
