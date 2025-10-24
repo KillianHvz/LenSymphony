@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Tests unitaires pour TriangleSynthesizer.
+ * Unit tests for {@link TriangleSynthesizer}.
  */
 public class TriangleSynthesizerTest {
 
@@ -18,11 +18,11 @@ public class TriangleSynthesizerTest {
     private Note restNote;
 
     /**
-     * Implémentation minimale de Note pour les tests.
+     * Minimal {@link Note} implementation used for testing.
      */
     private static class SimpleNote implements Note {
         private final double frequency;
-        private final int durationMs; // durée en millisecondes
+        private final int durationMs; // duration in milliseconds
 
         SimpleNote(double frequency, int durationMs) {
             this.frequency = frequency;
@@ -56,8 +56,8 @@ public class TriangleSynthesizerTest {
     void testSynthesizeProducesNonEmptySignal() {
         double[] samples = synthesizer.synthesize(a4Note, 120, 0.8);
 
-        assertNotNull(samples, "Le tableau renvoyé ne doit pas être null.");
-        assertTrue(samples.length > 0, "Le tableau doit contenir des échantillons.");
+        assertNotNull(samples, "The returned array must not be null.");
+        assertTrue(samples.length > 0, "The array must contain samples.");
     }
 
     @Test
@@ -68,7 +68,7 @@ public class TriangleSynthesizerTest {
         double[] samples = synthesizer.synthesize(a4Note, tempo, 0.8);
 
         assertEquals(expectedLength, samples.length, 5,
-                "La longueur (en échantillons) doit correspondre à la durée de la note.");
+                "The length (in samples) should match the note’s duration.");
     }
 
     @Test
@@ -82,17 +82,17 @@ public class TriangleSynthesizerTest {
                 break;
             }
         }
-        assertTrue(hasNonZero, "Le signal doit contenir des valeurs non nulles.");
+        assertTrue(hasNonZero, "The signal should contain non-zero values.");
     }
 
     @Test
     void testSynthesizeRestNoteProducesZeroSignal() {
         double[] samples = synthesizer.synthesize(restNote, 120, 0.8);
 
-        assertNotNull(samples, "Le tableau ne doit pas être null même pour un silence.");
-        assertTrue(samples.length > 0, "Le signal de silence doit avoir une longueur correspondant à la durée.");
+        assertNotNull(samples, "The array must not be null even for a rest.");
+        assertTrue(samples.length > 0, "The rest signal should have a length matching its duration.");
         for (double sample : samples) {
-            assertEquals(0.0, sample, 1e-12, "Les échantillons d'un silence doivent être nuls.");
+            assertEquals(0.0, sample, 1e-12, "All samples of a rest must be zero.");
         }
     }
 }

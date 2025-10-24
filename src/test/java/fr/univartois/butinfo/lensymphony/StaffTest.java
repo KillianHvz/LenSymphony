@@ -16,7 +16,7 @@ import fr.univartois.butinfo.lensymphony.notes.RestNote;
 import fr.univartois.butinfo.lensymphony.notes.Staff;
 
 /**
- * Tests unitaires de la classe {@link Staff}.
+ * Unit tests for the {@link Staff} class.
  *
  * @author enzo.lebas
  */
@@ -26,54 +26,54 @@ public class StaffTest {
 
     @BeforeEach
     void setUp() {
-        // On initialise une portée avec l'instrument PIANO
+        // Initialize a staff with the PIANO instrument
         staff = new Staff(Instrument.PIANO);
 
-        // Ajout de quelques notes (ici, des silences pour simplifier)
-        // NoteValue doit être un enum ou une classe avec la méthode duration(tempo)
+        // Add a few notes (here, rests for simplicity)
+        // NoteValue should be an enum or a class with the method duration(tempo)
         staff.addNote(new RestNote(NoteValue.QUARTER));
         staff.addNote(new RestNote(NoteValue.HALF));
         staff.addNote(new RestNote(NoteValue.WHOLE));
     }
 
     @Test
-    @DisplayName("L’itérateur doit parcourir toutes les notes dans l’ordre")
+    @DisplayName("The iterator should iterate over all notes in order")
     void testIteratorIteratesOverAllNotes() {
         Iterator<Note> it = staff.iterator();
 
-        assertTrue(it.hasNext(), "L’itérateur devrait avoir une première note.");
+        assertTrue(it.hasNext(), "The iterator should have a first note.");
         Note first = it.next();
-        assertEquals(0, first.getFrequency(), "La première note est un silence.");
+        assertEquals(0, first.getFrequency(), "The first note is a rest.");
 
-        assertTrue(it.hasNext(), "L’itérateur devrait avoir une deuxième note.");
+        assertTrue(it.hasNext(), "The iterator should have a second note.");
         Note second = it.next();
-        assertNotNull(second, "La deuxième note ne doit pas être nulle.");
+        assertNotNull(second, "The second note should not be null.");
 
-        assertTrue(it.hasNext(), "L’itérateur devrait avoir une troisième note.");
+        assertTrue(it.hasNext(), "The iterator should have a third note.");
         Note third = it.next();
-        assertNotNull(third, "La troisième note ne doit pas être nulle.");
+        assertNotNull(third, "The third note should not be null.");
 
-        assertFalse(it.hasNext(), "L’itérateur ne devrait plus avoir de note après la dernière.");
+        assertFalse(it.hasNext(), "The iterator should have no more notes after the last one.");
     }
 
     @Test
-    @DisplayName("next() après la fin doit lever une NoSuchElementException")
+    @DisplayName("Calling next() after the end should throw a NoSuchElementException")
     void testIteratorThrowsExceptionWhenEmpty() {
         Iterator<Note> it = staff.iterator();
 
-        // On avance jusqu'à la fin
+        // Advance to the end
         while (it.hasNext()) {
             it.next();
         }
 
         assertThrows(NoSuchElementException.class, it::next,
-                "L’appel à next() après la dernière note doit lever une exception.");
+                "Calling next() after the last note should throw an exception.");
     }
 
     @Test
-    @DisplayName("L’instrument de la portée doit être correctement associé")
+    @DisplayName("The staff instrument should be correctly associated")
     void testInstrumentAssociation() {
         assertEquals(Instrument.PIANO, staff.getInstrument(),
-                "L’instrument de la portée doit être celui passé au constructeur.");
+                "The staff instrument should be the one passed to the constructor.");
     }
 }
